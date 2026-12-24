@@ -9,6 +9,7 @@
 import { ctx } from '../st/st';
 import { t } from '../i18n/i18n';
 import { sideOffset, stepFloor } from '../core/older';
+import { fsNow } from '../ui/fontSize';
 import { compact } from './Shell';
 import { editingMessage, scrollChat } from './older';
 
@@ -16,8 +17,8 @@ import { editingMessage, scrollChat } from './older';
 const far = (chat: HTMLElement): number => chat.clientHeight / 2;
 /** 停下多久淡出：要够把鼠标从正文移到按钮上 */
 const LINGER_MS = 2500;
-/** 电脑上按钮的直径（和 shell.css 的 --rbt-size 一样） */
-const SIZE = 34;
+/** 电脑上按钮的直径（和 shell.css 的 --rbt-size 一样）：红鸟界面字号调小时一起变小 */
+const size = (): number => 34 * Math.min(1, fsNow.value / 100);
 
 /** 粗细一样的四个线条图标；到顶、到底是「箭头顶着一条线」 */
 const ICONS = {
@@ -85,6 +86,7 @@ export function installToLatest(): void {
     const home = compact.value ? form : document.body;
     if (box.parentElement !== home) home.append(box);
     if (compact.value) return;
+    const SIZE = size();
     const f = form.getBoundingClientRect();
     const edge = window.innerWidth - (parseFloat(getComputedStyle(document.body).getPropertyValue('--rbt-R')) || 0);
     const x = sideOffset(f.right, chat.getBoundingClientRect().right, edge, chat.offsetWidth - chat.clientWidth, SIZE);
@@ -161,6 +163,8 @@ export function installToLatest(): void {
   document.getElementById('sheld')?.addEventListener('transitionend', () => { if (box.classList.contains('on')) soon(); });
   // 拖工具箱的边：聊天区可能只平移
   new MutationObserver(() => { if (box.classList.contains('on')) soon(); }).observe(document.body, { attributes: true, attributeFilter: ['style'] });
+  // 改了红鸟界面字号：大小变了，重新摆
+  fsNow.subscribe(() => { if (box.classList.contains('on')) soon(); });
   // 换聊天、回首页：马上收起来，不等淡出。触屏上新聊天不一定停在最底下，画完再看一眼
   ctx().eventSource.on(ctx().eventTypes.CHAT_CHANGED, () => { off(); if (!mouse.matches) setTimeout(soon, 300); });
   // 编辑消息时会上下翻着看，不出来挡着：打开编辑框时焦点会变，马上收起来

@@ -171,9 +171,11 @@ let pluginsChecked = false;
 export function checkPluginUpdates(ids: string[]): void {
   if (pluginsChecked) return;
   pluginsChecked = true;
-  for (const id of ids) {
+  // 一次只查四个（韩文版改的）：浏览器对酒馆同时只开六条连接，全占满的话，查完之前保存、读文件都要排队
+  const rest = [...ids];
+  for (let n = 0; n < 4; n++) {
     void (async () => {
-      try {
+      for (let id = rest.shift(); id; id = rest.shift()) try {
         const res = await fetch('/api/extensions/version', { method: 'POST', headers: ctx().getRequestHeaders(), body: JSON.stringify({ extensionName: id, global: isGlobal(id) }) });
         const data = res.ok ? await res.json() : null;
         const url = String(data?.remoteUrl ?? '');

@@ -25,7 +25,7 @@
 - **3열 UI는 새로 설치하면 꺼져 있습니다.** 확장 설정의 ‘3열 UI’, 마법봉의 ‘RedBird 3열 UI 열기’, 또는 `/rbt shell`로 켭니다. 끄면 실리태번 기본 UI로 돌아갑니다.
 - 전용 테마는 **전역 도구상자 › 테마**에서 따로 고릅니다.
 - 홈 화면의 **한 줄 캐릭터 수**는 검색창 옆 버튼에서 고릅니다. PC는 3~8개, 휴대폰은 1~4개이며 따로 기억합니다. 자리가 모자라면 고른 수보다 적게 보입니다.
-- RedBird 화면의 글씨 크기는 왼쪽 메뉴 맨 아래 **⋯** 또는 확장 설정의 **화면** 칸에서 `−` `+`로 바꿉니다. 75~125%이며 브라우저마다 따로 기억합니다. 100%보다 작게 하면 버튼과 여백도 함께 줄어듭니다. 채팅 본문은 실리태번의 글꼴 크기를 따릅니다.
+- RedBird 화면의 글씨 크기는 왼쪽 메뉴 맨 아래 **⋯** 또는 확장 설정의 **화면** 칸에서 `−` `+`로 바꿉니다. 75~125%이며 브라우저마다 따로 기억합니다. 100%보다 작게 하면 버튼과 여백, 채팅 이동 버튼도 함께 줄어듭니다. 채팅 본문은 실리태번의 글꼴 크기를 따릅니다.
 - 버튼·스위치의 강조 색상은 **전역 도구상자 › 테마 › 전역 테마**에서 바꿉니다. **테마 색**을 고르면 지금 쓰는 실리태번 테마의 인용문 색을 따라갑니다.
 - 상단 메뉴나 화면 배치를 바꾸는 다른 확장, 사용자 CSS는 3열 UI·전용 테마와 겹칠 수 있습니다. 화면이 어색하면 그쪽을 먼저 꺼 보세요.
 
@@ -87,6 +87,7 @@ RedBird 안의 업데이트 버튼은 이 수정판을 갱신하지 않고 안�
 - 토글 구성(ko.9에서 추가): `src/core/toggleSets.ts`, `src/preset/toggleSets.ts`, `src/preset/ToggleSetRow.tsx`, `src/preset/preset.css`
 - 캐릭터별 토글 구성(ko.10에서 추가): `src/tools/env/cardToggles.ts`, `src/ui/pages/CardsTable.tsx`
 - 다른 프리셋으로 복사, 여러 개 끌어 옮기기(ko.12에서 추가): `src/core/promptCopy.ts`, `src/preset/copyPrompts.ts`, `src/preset/CopySheet.tsx`, `src/preset/model.ts`, `src/preset/Panel.tsx`, `src/preset/View.tsx`
+- 한글 이름 확장의 설정 칸 인식(ko.13에서 수정). 이름이 다르면 확장 파일에서 찾음: `src/core/looseName.ts`, `src/core/blockOwner.ts`, `src/ext/blockOwners.ts`, `src/ext/blocks.ts`
 - 한국어 사전: `src/i18n/ko.json`
 - 한국어 감지·선택: `src/i18n/i18n.ts`, `src/index.tsx`
 - 한국어 줄바꿈 등 CSS: `src/i18n/korean.css`

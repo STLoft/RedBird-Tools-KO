@@ -24,9 +24,26 @@ export function saveNavAuto(on: boolean): void {
 let state: NavState = { y: 0, shape: '', run: 0, hidden: false };
 let active = false;
 
+/**
+ * 美化画在聊天区顶上、滚动时停住的装饰（#chat::before 之类，position: sticky）：停的位置从顶栏的留白下面算起，
+ * 顶栏收起后就悬在半空。收起时把它一起往上挪（shell.css）。每次收起时看一眼：美化随时会换。
+ */
+function markDeco(): void {
+  const chat = document.getElementById('chat');
+  if (!chat) return;
+  for (const side of ['before', 'after']) {
+    const s = getComputedStyle(chat, `::${side}`);
+    document.body.classList.toggle(`rbt-nav-deco-${side}`, s.content !== 'none' && s.position === 'sticky' && s.top !== 'auto');
+  }
+}
+function show(hidden: boolean): void {
+  if (hidden) markDeco();
+  document.body.classList.toggle('rbt-nav-hidden', hidden);
+}
+
 function setHidden(hidden: boolean): void {
   state = { ...state, run: 0, hidden };
-  document.body.classList.toggle('rbt-nav-hidden', active && hidden);
+  show(active && hidden);
 }
 
 /** 用按钮跳到某一楼、跳到底：收起来，不然会盖住那一楼的开头。跳到最上面时滚动那边会让它出来 */
@@ -63,7 +80,7 @@ export function installNavAuto(): void {
       queued = false;
       if (!active) return;
       const next = navStep(state, chat.scrollTop, chat.scrollHeight - chat.clientHeight, `${chat.clientWidth}|${chat.clientHeight}|${chat.scrollHeight}`, 48);
-      if (next.hidden !== state.hidden) body.classList.toggle('rbt-nav-hidden', next.hidden);
+      if (next.hidden !== state.hidden) show(next.hidden);
       state = next;
     });
   }, { passive: true });

@@ -91,7 +91,8 @@ export function installedExtensions(): ExtInfo[] {
   return list;
 }
 
-export const loose = (s: string) => s.toLowerCase().replace(/[^a-z0-9一-鿿]+/g, '');
+export { loose } from '../../core/looseName';
+import { loose } from '../../core/looseName';
 
 /**
  * ST loads one copy per folder name (the per-user copy wins over a global one with the same name),

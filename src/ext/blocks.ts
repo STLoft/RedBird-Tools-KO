@@ -5,6 +5,7 @@
  */
 import { loaded, ctx } from '../st/st';
 import { loose } from '../tools/cards/cards';
+import { ownerOf } from './blockOwners';
 import { dress, MOVED, undress } from './movedBlocks';
 
 export interface ExtItem { /** third-party/… 或酒馆自带的名字；认不出的设置块是 block:… */ key: string; /** 自己装的：文件夹名 */ id: string; name: string; own: boolean; version: string; enabled: boolean; blocks: HTMLElement[] }
@@ -62,6 +63,8 @@ export function extensionItems(): ExtItem[] {
     claim(among, (a, k) => a === k);
     claim(among, (a, k) => (k.length >= 3 && a.includes(k)) || (a.length >= 4 && k.includes(a)));
   }
+  // 名字对不上、在扩展的文件里找到主人的（blockOwners.ts）
+  for (const el of [...free]) { const x = mine.find((i) => i.key === ownerOf(el)); if (x) { x.blocks.push(el); free.delete(el); } }
   let n = 0;
   for (const el of free) {
     const name = header(el);

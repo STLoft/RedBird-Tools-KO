@@ -1267,11 +1267,17 @@ body.rbt-shell.rbt-shell-ready.rbt-nav-auto .rbt-nav { transition: left 0.18s ea
 body.rbt-shell.rbt-shell-ready.rbt-nav-auto.rbt-nav-hidden:not(.rbt-home) .rbt-nav:not(:has(.rbt-nav-opening, .rbt-nav-progress)) {
   transform: translateY(-100%); visibility: hidden; transition: left 0.18s ease, width 0.18s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 }
+/* 美化画在聊天区顶上的装饰跟着顶栏一起上下（navAuto.ts 认出来的才动）。用 translate，不碰美化自己写的 transform */
+body.rbt-shell.rbt-nav-auto.rbt-nav-deco-before:not(.rbt-home) #sheld #chat::before,
+body.rbt-shell.rbt-nav-auto.rbt-nav-deco-after:not(.rbt-home) #sheld #chat::after { transition: translate 0.2s ease; }
+body.rbt-shell.rbt-nav-auto.rbt-nav-hidden.rbt-nav-deco-before:not(.rbt-home):not(:has(.rbt-nav-opening, .rbt-nav-progress)) #sheld #chat::before,
+body.rbt-shell.rbt-nav-auto.rbt-nav-hidden.rbt-nav-deco-after:not(.rbt-home):not(:has(.rbt-nav-opening, .rbt-nav-progress)) #sheld #chat::after { translate: 0 calc(-1 * var(--rbt-nav-h)); }
 /* 有背景图时顶栏本来几乎透明：现在正文会从它后面经过，垫一层底色并模糊 */
 html.rbt-look.rbt-has-bg body.rbt-shell.rbt-nav-auto:not(.rbt-home) .rbt-nav { background: rgba(20, 20, 23, 0.72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 html.rbt-look.rbt-has-bg.rbt-bg-light body.rbt-shell.rbt-nav-auto:not(.rbt-home) .rbt-nav { background: rgba(242, 241, 238, 0.78); }
 @media (prefers-reduced-motion: reduce) {
   body.rbt-shell.rbt-shell-ready.rbt-nav-auto .rbt-nav.rbt-nav { transition: none !important; }
+  body.rbt-shell.rbt-nav-auto #sheld #chat:is(#chat)::before, body.rbt-shell.rbt-nav-auto #sheld #chat:is(#chat)::after { transition: none !important; }
 }
 body.rbt-shell #sheld #form_sheld:not(#rbt-a):not(#rbt-b) {
   position: relative !important;
@@ -1736,7 +1742,7 @@ body.rbt-shell #send_form { position: relative; }
 body.rbt-shell .rbt-to-latest {
   --rbt-ink: var(--SmartThemeBodyColor, #ddd);
   --rbt-paper: var(--rbd-bg1, #1e1e21);
-  --rbt-size: 34px;
+  --rbt-size: calc(34px * var(--rbt-sp, 1)); /* 红鸟界面字号调小时一起变小（韩文版） */
   display: block; width: var(--rbt-size); color: var(--rbt-ink);
   opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, visibility 0s linear 0.2s;
 }
@@ -1754,7 +1760,7 @@ body.rbt-shell .rbt-to-latest.on { opacity: 1; visibility: visible; pointer-even
   position: relative; display: flex; align-items: center; justify-content: center;
   width: var(--rbt-size); height: var(--rbt-size); margin: 0; padding: 0; border: 0; background: none; color: inherit; opacity: 0.9; cursor: pointer;
 }
-.rbt-to-latest svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rbt-to-latest svg { width: calc(19px * var(--rbt-sp, 1)); height: calc(19px * var(--rbt-sp, 1)); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .rbt-to-latest button:is(:hover, :focus-visible) { opacity: 1; }
 .rbt-to-latest-more { position: absolute; bottom: 100%; left: 0; opacity: 0; visibility: hidden; transition: opacity 0.12s ease; }
 /* 浓淡（jumpOpacity.ts，韩文版新增）：图标淡得比底色少，还认得出；鼠标移上去、键盘选中时恢复。没调过时和原来一样 */
@@ -1782,8 +1788,9 @@ body.rbt-shell .rbt-to-latest.on { opacity: 1; visibility: visible; pointer-even
   .rbt-to-latest.seek::before { top: calc(var(--rbt-size) * -1); }
 }
 /* 手机：40px，点得到的范围放大到 44px */
-body.rbt-shell #send_form > .rbt-to-latest { position: absolute; bottom: calc(100% + var(--rbd-s-2)); right: 4px; --rbt-size: 40px; }
-.rbt-compact .rbt-to-latest > button::after { content: ''; position: absolute; inset: -2px; }
+body.rbt-shell #send_form > .rbt-to-latest { position: absolute; bottom: calc(100% + var(--rbd-s-2)); right: 4px; --rbt-size: calc(40px * var(--rbt-sp, 1)); }
+/* 调小以后，点得到的范围往左右和下面多放一点（上面挨着「上一楼」） */
+.rbt-compact .rbt-to-latest > button::after { content: ''; position: absolute; inset: -2px calc(-2px - 20px * (1 - var(--rbt-sp, 1))) calc(-2px - 20px * (1 - var(--rbt-sp, 1))); }
 /* 手机上的操作单：字居中；有下一步的那一项，「›」贴在右边，不把字挤歪 */
 .rbt-asheet-items button { position: relative; }
 .rbt-asheet-items button > .rbt-menu-next { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); margin: 0; padding: 0; font-size: 13px; opacity: .6; }

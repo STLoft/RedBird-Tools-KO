@@ -15,6 +15,7 @@ import { LinkText, matchText, NotesSection } from '../ui/pages/parts';
 import { Sheet } from '../ui/Sheet';
 import { closeSheet } from '../ui/views';
 import { SideBar, SideFilter, SideHead, SidePanel, SideRow, SideTop } from '../ui/SidePanel';
+import { findOwners, ownersTick } from './blockOwners';
 import { HOMES, borrow, extensionItems, giveBack, markShown, type ExtItem } from './blocks';
 import { redrawStRegex } from './regex';
 import { extDetail, extSel } from './state';
@@ -42,6 +43,7 @@ function subOf(x: ExtItem): string {
 export function ExtensionsPanel({ phone, tabs }: { phone: boolean; tabs?: ComponentChildren }) {
   void sourcesTick.value;
   void extDrawers.value;
+  void ownersTick.value;
   const [, redraw] = useState(0);
   useEffect(() => {
     checkPluginUpdates(items.filter((x) => x.own).map((x) => x.id));
@@ -57,6 +59,8 @@ export function ExtensionsPanel({ phone, tabs }: { phone: boolean; tabs?: Compon
   // 有更新的在最前，然后是自己装的、酒馆自带的，停用的在最后。按刷新页面前的状态排：刚拨的开关不会让那一行跳走
   const rank = (x: ExtItem): number => (x.enabled && x.own && pluginStates.value[x.id] === 'new' ? 0 : !x.enabled ? 4 : x.own ? 1 : isBlock(x) ? 3 : 2);
   const items = extensionItems().sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'zh'));
+  const lost = items.filter(isBlock).flatMap((x) => x.blocks);
+  useEffect(() => { const mine = items.filter((x) => x.own && x.enabled); void findOwners(lost, mine.map((x) => x.key), new Set(mine.filter((x) => !x.blocks.length).map((x) => x.key))); }, [lost.length]);
   const cur = items.find((x) => x.key === extSel.value) ?? items.find((x) => x.own) ?? items[0];
   const open = (key: string) => { extSel.value = key; extDetail.value = true; };
   return (
