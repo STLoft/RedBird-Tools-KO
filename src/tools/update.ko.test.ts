@@ -5,7 +5,7 @@ vi.mock('../st/st', () => ({
   APP_NAME: '红鸟工具箱', toast, confirmText: vi.fn(), ctx: vi.fn(), stModule: vi.fn(),
   loaded: { extensions: {
     extensionNames: ['third-party/RedBird-Tools-KO'],
-    getExtensionManifest: () => ({ version: '0.6.94-ko.13', homePage: 'https://github.com/STLoft/RedBird-Tools-KO' }),
+    getExtensionManifest: () => ({ version: '0.6.94-ko.14', homePage: 'https://github.com/STLoft/RedBird-Tools-KO' }),
   } },
 }));
 afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); });

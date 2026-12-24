@@ -46,7 +46,6 @@ export function ExtensionsPanel({ phone, tabs }: { phone: boolean; tabs?: Compon
   void ownersTick.value;
   const [, redraw] = useState(0);
   useEffect(() => {
-    checkPluginUpdates(items.filter((x) => x.own).map((x) => x.id));
     // 有的扩展晚一点才把设置放进来；装了新扩展也要重画
     const c = ctx(); const ev = c.eventTypes?.EXTENSION_SETTINGS_LOADED; const on = () => redraw((n) => n + 1);
     if (ev) c.eventSource.on(ev, on);
@@ -60,7 +59,7 @@ export function ExtensionsPanel({ phone, tabs }: { phone: boolean; tabs?: Compon
   const rank = (x: ExtItem): number => (x.enabled && x.own && pluginStates.value[x.id] === 'new' ? 0 : !x.enabled ? 4 : x.own ? 1 : isBlock(x) ? 3 : 2);
   const items = extensionItems().sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'zh'));
   const lost = items.filter(isBlock).flatMap((x) => x.blocks);
-  useEffect(() => { const mine = items.filter((x) => x.own && x.enabled); void findOwners(lost, mine.map((x) => x.key), new Set(mine.filter((x) => !x.blocks.length).map((x) => x.key))); }, [lost.length]);
+  useEffect(() => { const mine = items.filter((x) => x.own && x.enabled); void findOwners(lost, mine.map((x) => x.key), new Set(mine.filter((x) => !x.blocks.length).map((x) => x.key))).finally(() => checkPluginUpdates(items.filter((x) => x.own).map((x) => x.id))); }, [lost.length]);
   const cur = items.find((x) => x.key === extSel.value) ?? items.find((x) => x.own) ?? items[0];
   const open = (key: string) => { extSel.value = key; extDetail.value = true; };
   return (
