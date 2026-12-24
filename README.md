@@ -4,7 +4,7 @@
 
 - 원본: [RebBirdTD/SillyTavern-RedBird-Tools](https://github.com/RebBirdTD/SillyTavern-RedBird-Tools) (제작자 **RedBird**)
 - 한국어 번역·수정: **STLoft**, 2026-12-24
-- 수정판 버전: **0.6.94-ko.1** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
+- 수정판 버전: **0.6.94-ko.2** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
 - 원본 전체 안내: [중국어](README.upstream.zh.md) / [영어](README.en.md)
 
 ## 설치
@@ -24,6 +24,7 @@
 - 입력창 옆 마법봉의 **RedBird 도구상자** 또는 `/rbt`로 엽니다.
 - **3열 UI는 새로 설치하면 꺼져 있습니다.** 확장 설정의 ‘3열 UI’, 마법봉의 ‘RedBird 3열 UI 열기’, 또는 `/rbt shell`로 켭니다. 끄면 실리태번 기본 UI로 돌아갑니다.
 - 전용 테마는 **전역 도구상자 › 테마**에서 따로 고릅니다.
+- 홈 화면의 **한 줄 캐릭터 수**는 검색창 옆 버튼에서 고릅니다. PC는 3~8개, 휴대폰은 1~4개이며 따로 기억합니다. 자리가 모자라면 고른 수보다 적게 보입니다.
 - 상단 메뉴나 화면 배치를 바꾸는 다른 확장, 사용자 CSS는 3열 UI·전용 테마와 겹칠 수 있습니다. 화면이 어색하면 그쪽을 먼저 꺼 보세요.
 
 ## 번역 범위
@@ -42,6 +43,7 @@ RedBird 안의 업데이트 버튼은 이 수정판을 갱신하지 않고 안�
 
 ## 원본과 다른 점
 
+- 홈 화면의 한 줄 캐릭터 수 설정(ko.2에서 추가): `src/shell/homeCols.ts`, `src/shell/Home.tsx`, `src/shell/shell.css`
 - 한국어 사전: `src/i18n/ko.json`
 - 한국어 감지·선택: `src/i18n/i18n.ts`, `src/index.tsx`
 - 한국어 줄바꿈 등 CSS: `src/i18n/korean.css`

@@ -789,6 +789,29 @@ body.rbt-shell.rbt-home #sheld { visibility: hidden; }
   grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
   gap: var(--rbd-s-5) var(--rbd-s-4);
 }
+/* 「每行张数」按钮：在搜索框那一行里不折行、不被压窄 */
+.rbt-home-searchrow .rbt-home-picker { flex: none; white-space: nowrap; }
+/* 选了「每行张数」：一行最多 --rbt-cols 张；卡片窄到 --rbt-col-min 还放不下，就少放几张 */
+.rbt-home-grid.cols:not(.list) {
+  --rbt-col-gap: var(--rbd-s-4);
+  --rbt-col-min: 120px;
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--rbt-col-min), calc((100% - (var(--rbt-cols) - 1) * var(--rbt-col-gap)) / var(--rbt-cols) - 0.1px)), 1fr));
+}
+/* 卡片窄了：名字、标签、按钮跟着小一点 */
+.rbt-home-grid.cols:not(.list) .rbt-hcard { container-type: inline-size; }
+@container (max-width: 160px) {
+  .rbt-home-grid.cols:not(.list) .rbt-hcard-text { padding: 0 8px 12px; }
+  .rbt-home-grid.cols:not(.list) .rbt-hcard-name { font-size: 15px; }
+  .rbt-home-grid.cols:not(.list) :is(.rbt-hcard-tags, .rbt-hcard-meta) { font-size: 11px; }
+  .rbt-home-grid.cols:not(.list) .rbt-hcard-acts { top: 6px; right: 6px; }
+}
+@container (max-width: 100px) {
+  .rbt-home-grid.cols:not(.list) .rbt-hcard-text { padding: 0 5px 8px; }
+  .rbt-home-grid.cols:not(.list) .rbt-hcard-name { font-size: 13px; }
+  .rbt-home-grid.cols:not(.list) .rbt-hcard-tags { display: none; }
+  .rbt-home-grid.cols:not(.list) .rbt-hcard-acts { top: 4px; right: 4px; }
+  .rbt-home-grid.cols:not(.list) .rbt-hcard-act { width: 28px; height: 28px; font-size: 12px; }
+}
 .rbt-hcard {
   --tint: hsl(225 12% 16%);
   position: relative;
@@ -1187,6 +1210,9 @@ body.rbt-shell #top-settings-holder .menu_button { white-space: nowrap; }
   .rbt-home-btn { flex: none; }
   .rbt-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   @media (min-width: 600px) { .rbt-home-grid:not(.list) { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } }
+  .rbt-home-grid.cols:not(.list) { --rbt-col-gap: 12px; --rbt-col-min: 68px; }
+  .rbt-home-searchrow .rbt-home-picker { padding: 5px 6px !important; }
+  .rbt-home-searchrow .rbt-home-picker-chev { display: none; }
   .rbt-home-view button { width: 40px; height: 36px; }
   .rbt-hcard { border-radius: var(--rbd-r-l); }
   .rbt-hcard:hover { transform: none; }

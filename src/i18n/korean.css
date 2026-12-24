@@ -12,3 +12,5 @@ html.rbt-ko body.rbt-shell #create_button_label::after { content: '캐릭터 만
 html.rbt-look.rbt-ko #range_block_openai::before { content: '컨텍스트와 응답 길이'; }
 html.rbt-look.rbt-ko #openai_settings > div:first-child::before { content: '고급 설정'; }
 html.rbt-look.rbt-ko #range_block_openai > hr + .range-block::before { content: '샘플링'; }
+/* Home cards: break names at spaces, not inside a word. */
+html.rbt-ko .rbt-home-grid .rbt-hcard-name { word-break: keep-all; overflow-wrap: anywhere; }

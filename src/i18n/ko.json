@@ -2178,5 +2178,9 @@
   "「自定义」API 的会一起存进预设": "사용자 지정 API에서는 프리셋에도 저장",
   "没能更新「{name}」。{why}": "‘{name}’을 업데이트하지 못했습니다. {why}",
   "这个名字太长，或者不能用作文件名。请换一个名字。": "이름이 너무 길거나 파일명으로 사용할 수 없습니다. 다른 이름을 입력하세요.",
-  "This is an unofficial Korean edition. Update it from SillyTavern's Manage extensions window; upstream updates do not include this translation.": "비공식 한국어 수정판입니다. 실리태번의 확장 관리 창에서 업데이트하세요. 원본 업데이트에는 이 번역이 포함되지 않습니다."
+  "This is an unofficial Korean edition. Update it from SillyTavern's Manage extensions window; upstream updates do not include this translation.": "비공식 한국어 수정판입니다. 실리태번의 확장 관리 창에서 업데이트하세요. 원본 업데이트에는 이 번역이 포함되지 않습니다.",
+  "每行张数": "한 줄 캐릭터 수",
+  "自动@@每行": "자동",
+  "{n} 张@@每行": "{n}개",
+  "一行最多放几张卡片，放不下时会少一些。电脑和手机分开记": "한 줄에 최대 몇 개까지 놓을지 정합니다. 자리가 모자라면 더 적게 보입니다. PC와 휴대폰은 따로 기억합니다"
 }

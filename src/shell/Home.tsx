@@ -12,6 +12,7 @@ import { ManageBar, ManageBtn, pickState, useBatch } from '../ui/common';
 import { mark } from '../st/perf';
 import { ctx } from '../st/st';
 import { compact } from './Shell';
+import { colChoices, readCols, saveCols } from './homeCols';
 import { Popup } from '../ui/pages/setupParts';
 import {
   allTags,
@@ -400,6 +401,11 @@ export function HomeGallery() {
 
   // 筛选 / 排序 / 管理：电脑上在搜索框下面靠右；手机上在搜索框下面单独一行（只放图标时大家看不懂是什么）
   const phone = compact.value;
+  // 一行最多几张：电脑和手机分开记，窗口在两种宽度之间变化时跟着换
+  const [, redrawCols] = useState(0);
+  const cols = readCols(phone);
+  const setCols = (v: number) => { saveCols(phone, v); redrawCols((x) => x + 1); };
+  const colsText = (c: number) => (c ? t('{n} 张@@每行', { n: c }) : t('自动@@每行'));
   const tools = (
           <div class="rbt-home-tools">
             <IconPicker icon="fa-filter" name={t('筛选')} label={filterText} title={t('只看有问题的、置顶的、群组，或带某个标签的角色')} active={filter !== 'all'} dot={nProblem > 0 && filter !== 'problem'}
@@ -433,6 +439,10 @@ export function HomeGallery() {
             <button type="button" class={view === 'grid' ? 'active' : ''} aria-pressed={view === 'grid'} title={t('大图')} aria-label={t('大图')} onClick={() => setView('grid')}><i class="fa-solid fa-table-cells-large" /></button>
             <button type="button" class={view === 'list' ? 'active' : ''} aria-pressed={view === 'list'} title={t('列表')} aria-label={t('列表')} onClick={() => setView('list')}><i class="fa-solid fa-list" /></button>
           </div>
+          {view === 'grid' && (
+            <IconPicker icon="fa-grip" name={t('每行张数')} label={colsText(cols)} title={t('一行最多放几张卡片，放不下时会少一些。电脑和手机分开记')} value={String(cols)} onChange={(v) => setCols(Number(v))}
+              options={[0, ...colChoices(phone)].map((c) => ({ value: String(c), text: colsText(c) }))} />
+          )}
         </div>
         {phone && !managing && tools}
         {/* 管理时藏起和多选无关的：导入、新建 */}
@@ -447,7 +457,7 @@ export function HomeGallery() {
       {filter === 'problem' && (
         <div class="rbt-home-note">{t('这些卡缺扩展或世界书文件，打开卡也补不上。点进去，在「聊天工具箱 › 角色档案」里看缺什么。')}</div>
       )}
-      <div class={'rbt-home-grid' + (view === 'list' ? ' list' : '')}>
+      <div class={'rbt-home-grid' + (view === 'list' ? ' list' : cols ? ' cols' : '')} style={view === 'grid' && cols ? { '--rbt-cols': String(cols) } : undefined}>
         {shown.slice(0, n).map((it) => <Card key={it.key} it={it} list={view === 'list'} managing={managing} selected={picked.has(it.key)} onSelect={toggle} />)}
       </div>
       {more}
