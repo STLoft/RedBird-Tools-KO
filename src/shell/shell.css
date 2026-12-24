@@ -1259,6 +1259,20 @@ body.rbt-shell #sheld #chat:not(#rbt-a):not(#rbt-b) {
   padding-bottom: 0 !important;
   transform: none !important;
 }
+/* ---- 自动收起顶栏（navAuto.ts，韩文版新增）：聊天区铺到最上面，顶栏盖在上面滑进滑出 ---- */
+body.rbt-shell.rbt-nav-auto:not(.rbt-home) #sheld { top: 0 !important; height: 100dvh !important; max-height: 100dvh !important; }
+body.rbt-shell.rbt-nav-auto:not(.rbt-home) #sheld #chat:not(#rbt-a):not(#rbt-b) { max-height: none !important; padding-top: calc(var(--rbt-nav-h) + var(--rbt-chat-pt, 0px)) !important; }
+body.rbt-shell.rbt-shell-ready.rbt-nav-auto .rbt-nav { transition: left 0.18s ease, width 0.18s ease, transform 0.2s ease, visibility 0s; }
+/* 正在打开别的聊天、正在换预设时要看得到进度，不收 */
+body.rbt-shell.rbt-shell-ready.rbt-nav-auto.rbt-nav-hidden:not(.rbt-home) .rbt-nav:not(:has(.rbt-nav-opening, .rbt-nav-progress)) {
+  transform: translateY(-100%); visibility: hidden; transition: left 0.18s ease, width 0.18s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+/* 有背景图时顶栏本来几乎透明：现在正文会从它后面经过，垫一层底色并模糊 */
+html.rbt-look.rbt-has-bg body.rbt-shell.rbt-nav-auto:not(.rbt-home) .rbt-nav { background: rgba(20, 20, 23, 0.72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+html.rbt-look.rbt-has-bg.rbt-bg-light body.rbt-shell.rbt-nav-auto:not(.rbt-home) .rbt-nav { background: rgba(242, 241, 238, 0.78); }
+@media (prefers-reduced-motion: reduce) {
+  body.rbt-shell.rbt-shell-ready.rbt-nav-auto .rbt-nav.rbt-nav { transition: none !important; }
+}
 body.rbt-shell #sheld #form_sheld:not(#rbt-a):not(#rbt-b) {
   position: relative !important;
   top: auto !important;

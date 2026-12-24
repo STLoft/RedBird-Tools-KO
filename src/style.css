@@ -1314,6 +1314,8 @@ label.rbt-imp-top { cursor: pointer; }
 .rbt-fs-row:has(+ .rbt-fs-row) { margin-bottom: 0; border-bottom: 0; }
 /* 电脑：菜单在左栏里，一行放不下，分两行 */
 .rbt-foot-menu .rbt-fs-row { flex-direction: column; align-items: stretch; gap: 6px; }
+.rbt-foot-menu .rbt-fs-row.rbt-fs-switch { flex-direction: row; align-items: center; padding-top: 8px; }
+.rbt-fs-switch { cursor: pointer; }
 .rbt-foot-menu .rbt-fs { justify-content: space-between; }
 .rbt-asheet-items .rbt-fs-row { padding: 10px 12px 10px 16px; margin: 0; font-size: 16px; }
 .rbt-fs.rbt-fs { flex: none; display: flex; align-items: center; gap: 4px; }

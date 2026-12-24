@@ -47,6 +47,7 @@ import { installPresetPanel } from './preset/mount';
 import { installMesActions, mesLayoutOn, setMesLayout } from './shell/mesActions';
 import { installToLatest } from './shell/toLatest';
 import { installOlder } from './shell/older';
+import { installNavAuto } from './shell/navAuto';
 import { installThWatch } from './tools/scripts/th';
 import { installScriptNotice } from './tools/scripts/notice';
 import { installChatSaves } from './shell/chatSaves';
@@ -393,6 +394,7 @@ async function init(): Promise<void> {
   installToLatest();
   // 往上翻时自动加载更早的消息，回到最新后收掉
   installOlder();
+  installNavAuto();
   // 回复开头的思考过程收进框里，也不再发给 AI（只改显示和发出去的那份）
   installThinkFold();
   installThWatch();

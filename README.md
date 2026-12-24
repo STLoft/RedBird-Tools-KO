@@ -4,7 +4,7 @@
 
 - 원본: [RebBirdTD/SillyTavern-RedBird-Tools](https://github.com/RebBirdTD/SillyTavern-RedBird-Tools) (제작자 **RedBird**)
 - 한국어 번역·수정: **STLoft**, 2026-12-24
-- 수정판 버전: **0.6.94-ko.7** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
+- 수정판 버전: **0.6.94-ko.8** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
 - 원본 전체 안내: [중국어](README.upstream.zh.md) / [영어](README.en.md)
 
 ## 설치
@@ -50,6 +50,7 @@ RedBird 안의 업데이트 버튼은 이 수정판을 갱신하지 않고 안�
 - 강조 색상 ‘테마 색’(ko.5에서 추가): `src/core/themeAccent.ts`, `src/ui/themeAccent.css`, `src/look/look.ts`, `src/ui/pages/Looks.tsx`
 - Simple Extension이 옮겨 놓은 확장 설정도 표시(ko.6에서 추가): `src/ext/movedBlocks.ts`, `src/ext/movedBlocks.css`, `src/ext/blocks.ts`
 - 채팅 이동 버튼 진하기 설정(ko.7에서 추가): `src/ui/jumpOpacity.ts`, `src/shell/Shell.tsx`, `src/shell/shell.css`
+- 상단바 자동 숨기기(ko.8에서 추가, 기본 꺼짐): `src/shell/navAuto.ts`, `src/core/navStep.ts`, `src/shell/older.ts`, `src/shell/shell.css`
 - 한국어 사전: `src/i18n/ko.json`
 - 한국어 감지·선택: `src/i18n/i18n.ts`, `src/index.tsx`
 - 한국어 줄바꿈 등 CSS: `src/i18n/korean.css`

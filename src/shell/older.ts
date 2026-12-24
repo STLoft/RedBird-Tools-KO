@@ -10,6 +10,7 @@
 import { APP_NAME, chatId, ctx, saveSettings, settings, stModule, toast } from '../st/st';
 import { t } from '../i18n/i18n';
 import { compact, shellOn } from './Shell';
+import { navJumped } from './navAuto';
 import { autoCount } from '../core/older';
 
 /** 停下多久才算停稳：惯性滑动时不能动滚动位置，iPhone 上会打断滑动或跳一下 */
@@ -83,6 +84,7 @@ export function scrollChat(top: number): void {
   moved = true;
   place = null;
   chat.scrollTo({ top, behavior: 'instant' });
+  navJumped();
 }
 
 /**

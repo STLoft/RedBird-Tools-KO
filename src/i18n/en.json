@@ -2192,5 +2192,7 @@
   "更多：字号、酒馆的文档、GitHub、Discord": "More: text size, SillyTavern docs, GitHub, Discord",
   "翻楼按钮浓淡": "Jump button opacity",
   "淡一点": "Fainter",
-  "浓一点": "More solid"
+  "浓一点": "More solid",
+  "自动收起顶栏": "Auto-hide top bar",
+  "往下读时收起，往上滑一点再出来": "Hides while you read down, returns when you scroll up a little"
 }

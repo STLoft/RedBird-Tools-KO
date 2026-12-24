@@ -11,6 +11,7 @@ import { matchSearch } from '../core/text';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { FS_MAX, FS_MIN, FS_STEP, fsNow, saveFs } from '../ui/fontSize';
 import { JUMP_MAX, JUMP_MIN, JUMP_STEP, jumpNow, saveJump } from '../ui/jumpOpacity';
+import { navAuto, saveNavAuto } from './navAuto';
 import { Menu } from '../ui/Menu';
 import { askUpdate, installedVersion, newVersion } from '../tools/update';
 import { ctx, currentCharacter, saveSettings, settings, confirmText } from '../st/st';
@@ -444,6 +445,19 @@ function JumpOpacityRow() {
   );
 }
 
+/** ⋯ 里的「自动收起顶栏」（韩文版新增） */
+function NavAutoRow() {
+  return (
+    <label class="rbt-fs-row rbt-fs-switch" title={t('往下读时收起，往上滑一点再出来')}>
+      <span>{t('自动收起顶栏')}</span>
+      <span class="rbt-switch">
+        <input type="checkbox" role="switch" checked={navAuto.value} onChange={(e) => saveNavAuto(e.currentTarget.checked)} />
+        <span />
+      </span>
+    </label>
+  );
+}
+
 /** 左栏底部的 ⋯：字号，酒馆的文档、GitHub、Discord 和版本号。 */
 function FootMore({ version }: { version: string }) {
   const [open, setOpen] = useState(false);
@@ -469,6 +483,7 @@ function FootMore({ version }: { version: string }) {
         <Menu title="SillyTavern" cls="rbt-foot-menu" menuRef={menuRef} onClose={() => setOpen(false)}>
           <FontSizeRow />
           <JumpOpacityRow />
+          <NavAutoRow />
           {link('https://docs.sillytavern.app/', 'fa-solid fa-circle-question', t('酒馆文档'))}
           {link('https://github.com/SillyTavern/SillyTavern', 'fa-brands fa-github', 'GitHub')}
           {link('https://discord.gg/sillytavern', 'fa-brands fa-discord', 'Discord')}
