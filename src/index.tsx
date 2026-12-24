@@ -18,6 +18,7 @@ import './wi/wi.css';
 import './persona/persona.css';
 import './ui/side.css';
 import './preset/preset.css';
+import './ui/density.css';
 import './i18n/korean.css';
 import { LOOK_COPY } from './ui/copy';
 import { applyFs, bindFontSize } from './ui/fontSize';

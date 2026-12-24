@@ -7,15 +7,15 @@
   "css": "dist/style.css",
   "generate_interceptor": "rbtThinkInterceptor",
   "author": "RedBird · Korean localization: STLoft",
-  "version": "0.6.94-ko.3",
+  "version": "0.6.94-ko.4",
   "auto_update": false,
   "homePage": "https://github.com/STLoft/RedBird-Tools-KO",
   "rbt_whats_new": "世界书、预设、人设的「原版界面」更接近酒馆自己的样子：世界书去掉了顶上的「这个聊天用到」；预设里编辑单条提示词时，「保存」放回最下面。想看这个聊天用了哪些世界书：在世界书面板换到红鸟版界面，点「切换」，再选「这个聊天」。",
   "rbt_whats_new_en": "The Classic UI of the Lorebook, Preset and Persona panels is now closer to SillyTavern's own. The \"This chat uses\" list at the top of Lorebook is gone, and Save is back at the bottom when you edit a prompt. To see which lorebooks a chat uses, open Lorebook in the RedBird UI, click Switch, then This chat.",
   "rbt_korean_patch": {
-    "version": "1.2.0",
+    "version": "1.2.1",
     "upstream_version": "0.6.94",
     "upstream_commit": "97b3938c3056a322806cf67aef7f56d1b12c57f3"
   },
-  "rbt_whats_new_ko": "왼쪽 메뉴 맨 아래 ⋯에서 RedBird 글씨 크기를 85~125%로 바꿀 수 있습니다. 좁은 카드에서 캐릭터 이름이 단어 중간에 끊기던 것도 고쳤습니다."
+  "rbt_whats_new_ko": "왼쪽 메뉴 맨 아래 ⋯에서 RedBird 글씨 크기를 75~125%로 바꿀 수 있습니다. 작게 하면 버튼과 여백도 함께 줄어듭니다. 좁은 카드에서 캐릭터 이름이 단어 중간에 끊기던 것도 고쳤습니다."
 }

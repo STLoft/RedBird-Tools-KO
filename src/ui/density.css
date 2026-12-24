@@ -1,0 +1,19 @@
+/* 界面字号调小时，间距变量也跟着小（韩文版新增，见 scripts/font-scale.mjs）。
+   只在红鸟自己的界面里换：聊天和酒馆的面板用的还是 look.css 里原来的值。 */
+:is(.rbt-left, .rbt-home-gallery, .rbt-panel, .rbt-scope) {
+  --rbd-s-1: calc(4px * var(--rbt-sp, 1));
+  --rbd-s-2: calc(8px * var(--rbt-sp, 1));
+  --rbd-s-3: calc(12px * var(--rbt-sp, 1));
+  --rbd-s-4: calc(16px * var(--rbt-sp, 1));
+  --rbd-s-5: calc(24px * var(--rbt-sp, 1));
+  --rbd-s-6: calc(32px * var(--rbt-sp, 1));
+  --rbd-inset: var(--rbd-s-5);
+  --rbd-row-y: var(--rbd-s-2);
+}
+@media (max-width: 1000px) {
+  :is(.rbt-left, .rbt-home-gallery, .rbt-panel, .rbt-scope) { --rbd-inset: var(--rbd-s-4); --rbd-row-y: var(--rbd-s-3); }
+}
+/* 电脑上首页的搜索框原来没写字号，用的是酒馆的 */
+@media (min-width: 1001px) {
+  .rbt-home-search input { font-size: calc(var(--mainFontSize, 15px) * var(--rbt-fs, 1)); }
+}

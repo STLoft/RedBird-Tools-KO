@@ -1,12 +1,13 @@
 /**
- * 红鸟界面字号（韩文版新增，原版没有）：85%–125%，一次 5%，默认 100%。
+ * 红鸟界面字号（韩文版新增，原版没有）：75%–125%，一次 5%，默认 100%。
  * 只管红鸟自己的界面（左栏、首页、聊天 / 全局工具箱）；聊天正文用酒馆的「字体大小」。
- * 样式里的 px 字号在构建时乘上 --rbt-fs（scripts/font-scale.mjs），这里只改这个变量。
+ * 样式里的字号、留白、按钮高度在构建时乘上变量（scripts/font-scale.mjs），这里只改变量：
+ * --rbt-fs 字号；--rbt-sp 留白和高度，只在缩小时跟着变。
  * 存在这台设备上，电脑和手机可以不一样。
  */
 import { signal } from '@preact/signals';
 
-export const FS_MIN = 85;
+export const FS_MIN = 75;
 export const FS_MAX = 125;
 export const FS_STEP = 5;
 const KEY = 'rbt-ui-font-size';
@@ -20,6 +21,12 @@ export function readFs(): number {
   try { return clampFs(Number(localStorage.getItem(KEY) ?? 100)); } catch { return 100; }
 }
 
+/** iPhone / iPad（新的 iPad 自称 Mac，但有触摸屏） */
+function isIos(): boolean {
+  const n = globalThis.navigator;
+  return !!n && (/iPhone|iPad|iPod/.test(n.userAgent) || (/Macintosh/.test(n.userAgent) && n.maxTouchPoints > 1));
+}
+
 /** 现在的字号：左栏 ⋯ 和扩展设置两处的按钮都看它 */
 export const fsNow = signal(100);
 
@@ -28,6 +35,9 @@ export function applyFs(v = readFs()): void {
   const st = document.documentElement.style;
   if (v === 100) st.removeProperty('--rbt-fs');
   else st.setProperty('--rbt-fs', String(v / 100));
+  if (v < 100) st.setProperty('--rbt-sp', String(v / 100));
+  else st.removeProperty('--rbt-sp');
+  if (isIos()) st.setProperty('--rbt-in-min', '16px');
 }
 
 export function saveFs(v: number): number {
