@@ -10,6 +10,7 @@ import { APP_NAME, confirmBox, confirmText, ctx, currentCharacter, loaded, toast
 import { panelOpen } from '../Panel';
 import { bgFiles, chatUploads, currentChatBg, CUSTOM_BG, AVATAR_BG, loadBgFiles, lockedFile, setChatBg, uploadChatBg } from '../../look/chatBg';
 import { apiLabel, archiveTarget, archiveVersion, cardInfo, checkWorld, ensureFullCharacter, findChar, importCardWorld, presetApi, setCardTheme, thumbnailUrl, updateCardBook, worldNames, type CardInfo } from '../../tools/cards/cards';
+import { cardToggles, globalToggles } from '../../tools/env/cardToggles';
 import { globalValue, liveValue, overriddenKeys, profileOf, regexName, revertCard } from '../../tools/env/setup';
 import { modelLabel, sameModel, type ModelChoice } from '../../tools/model';
 import { entriesText } from '../../tools/worldCounts';
@@ -303,6 +304,8 @@ function differences(info: CardInfo): [string, string, string, string][] {
     const same = k === 'model' ? sameModel(now as ModelChoice, g as ModelChoice) : now === g;
     lines.push([k, name, show(k, now), same ? t('全局也是它') : t('全局：{v}', { v: show(k, g) })]);
   }
+  const toggles = cardToggles(info.avatar);
+  if (toggles) lines.push(['toggles', t('开关组合'), toggles.name, t('全局：{v}', { v: globalToggles() || '—' })]);
   const persona = boundPersonas(info.avatar);
   const def = String(ctx().powerUserSettings?.default_persona ?? '');
   const pname = (id: string) => (ctx().powerUserSettings?.personas ?? {})[id] || id;

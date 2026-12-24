@@ -76,7 +76,7 @@ export function migrateAll(): void {
 }
 
 export function profileEmpty(p: EnvProfile): boolean {
-  return !p.preset && !p.model && !p.theme && !Object.keys(p.worlds ?? {}).length && !Object.keys(p.regex ?? {}).length;
+  return !p.preset && !p.model && !p.theme && !p.toggles && !Object.keys(p.worlds ?? {}).length && !Object.keys(p.regex ?? {}).length;
 }
 
 /** 这张卡哪些项是本卡专用（美化、人设除外）。 */
@@ -90,7 +90,7 @@ export function overriddenKeys(p: EnvProfile | undefined): string[] {
   ];
 }
 
-function writeProfile(avatar: string, cardName: string, edit: (p: EnvProfile) => void): void {
+export function writeProfile(avatar: string, cardName: string, edit: (p: EnvProfile) => void): void {
   const s = settings();
   const p: EnvProfile = { ...(profileOf(avatar) ?? { cardName }) };
   if (p.worlds) p.worlds = { ...p.worlds };
@@ -528,6 +528,10 @@ export function migrateGlobalModel(): Promise<void> {
   });
 }
 
+/** 卡的开关组合跟着换（cardToggles.ts 装上）：放在这里注册，免得两个文件互相引用 */
+let syncToggles: () => Promise<unknown> = async () => {};
+export function onProfileReset(fn: () => Promise<unknown>): void { syncToggles = fn; }
+
 /** 「改回全局」：这张卡的本卡专用全部去掉（美化、人设由调用方一起处理）。返回撤销。 */
 export async function revertCard(avatar: string): Promise<() => Promise<void>> {
   const s = settings();
@@ -545,6 +549,7 @@ export async function revertCard(avatar: string): Promise<() => Promise<void>> {
     await applyLive(Object.fromEntries(keys.filter((k) => heldItem(k)).map((k) => [k, now.items[k].before])));
     dropPaid(keys);
   });
+  await inTurn(syncToggles);
   archiveVersion.value++;
   return async () => {
     if (prev) { s.profiles[avatar] = { ...prev, updatedAt: new Date().toISOString() }; saveSettings(); archiveVersion.value++; }
@@ -554,6 +559,7 @@ export async function revertCard(avatar: string): Promise<() => Promise<void>> {
       saveSettings();
       await applyLive(Object.fromEntries(Object.entries(prevBase.items).map(([k, v]) => [k, v.after])));
     });
+    await inTurn(syncToggles);
   };
 }
 

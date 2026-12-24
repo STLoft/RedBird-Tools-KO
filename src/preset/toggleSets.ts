@@ -5,7 +5,7 @@
  * 每次改之前先读回文件：另一个页面存的不会被盖掉。读不出来就不写。
  */
 import { signal } from '@preact/signals';
-import { addSet, importCpm, isModified, matchSet, movePreset, packToggleStore, parseToggleStore, patchSet, planApply, readCpm, removeSet, setsOf, type ActiveSet, type CpmPresets, type States, type ToggleSet, type ToggleStore } from '../core/toggleSets';
+import { addSet, foldHold, importCpm, isModified, matchSet, movePreset, packToggleStore, parseToggleStore, patchSet, planApply, readCpm, releaseHold, removeSet, setsOf, type ActiveSet, type CpmPresets, type States, type ToggleSet, type ToggleStore } from '../core/toggleSets';
 import { t } from '../i18n/i18n';
 import { ctx, loaded, saveSettings, settings, toast, type Any } from '../st/st';
 import { currentPresetName } from '../tools/cards/cards';
@@ -115,12 +115,64 @@ function adopt(): void {
   if (preset && !activeSet(preset)) rematch(preset);
 }
 
+/** 全局用着哪一份的名字：正在聊的卡换上了专用的，就是进卡前那份 */
+export function activeName(preset: string): string {
+  const h = settings().toggleHold;
+  const a = h?.preset === preset ? h.active : activeRec(preset);
+  return setsOf(toggleStore.value ?? {}, preset).find((s) => s.id === a?.id)?.name ?? '';
+}
+
+// —— 角色卡专用（规则见 tools/env/cardToggles.ts）——
+
+const planNow = (states: States) => planApply(current(), states, new Set(order().filter((e) => promptOf(e.identifier)).map((e) => e.identifier)));
+let flushPreset: () => Promise<void> = async () => {};
+let settled: () => void = () => {};
+/** 换完预设、认好组合以后叫一声 */
+export function onPresetSettled(fn: () => void): void { settled = fn; }
+
+/**
+ * 换上这张卡专用的那份（id），先把上一张卡换上的换回。avatar = null 或没有 id：只换回。
+ * 已经是这样了就不动：在卡里自己改的开关、点「还原」重新读的预设都不会被盖掉。返回换上的（没换是 null）
+ */
+export async function holdSet(avatar: string | null, id: string | undefined, still: () => boolean): Promise<{ name: string; missing: number } | null> {
+  const s = settings();
+  if (!s.toggleHold && !id) return null;
+  await flushPreset();
+  if (id && !toggleStore.peek()) await loadToggleSets();
+  if (!still() || !ready()) return null;
+  const preset = currentPresetName();
+  const h = s.toggleHold;
+  if (h && h.preset === preset && h.avatar === avatar && h.id === id) return null;
+  if (h) {
+    // 预设已经换掉的话，开关是新预设自己的，不用换回
+    if (h.preset === preset) {
+      const back = releaseHold(current(), h);
+      if (Object.keys(back).length) write(back);
+      setActive(preset, h.active);
+    }
+    delete s.toggleHold;
+    saveSettings();
+  }
+  const set = avatar && id ? setsOf(toggleStore.peek() ?? {}, preset).find((x) => x.id === id) : undefined;
+  if (!set || !avatar) return null;
+  const before = current();
+  const plan = planNow(set.states);
+  s.toggleHold = { avatar, preset, id: set.id, before: Object.fromEntries(Object.keys(plan.changes).map((x) => [x, before[x]])), after: plan.changes, active: activeRec(preset) ?? null };
+  if (Object.keys(plan.changes).length) write(plan.changes);
+  setActive(preset, { id: set.id, rest: plan.rest });
+  saveSettings();
+  return { name: set.name, missing: plan.missing.length };
+}
+
 // —— 操作 ——
 
 export function applySet(preset: string, set: ToggleSet): void {
   if (!usable(preset)) return;
   const before = current(), was = activeRec(preset) ?? null;
-  const plan = planApply(before, set.states, new Set(order().filter((e) => promptOf(e.identifier)).map((e) => e.identifier)));
+  const plan = planNow(set.states);
+  const st = settings(), held = st.toggleHold;
+  // 在卡里自己换了别的组合：算自己改的，离卡时不换回
+  if (held && held.preset === preset && held.id !== set.id) st.toggleHold = { ...held, before: {}, after: {} };
   const n = Object.keys(plan.changes).length, fresh = Object.keys(plan.rest).length;
   if (n) write(plan.changes);
   setActive(preset, { id: set.id, rest: plan.rest });
@@ -138,6 +190,7 @@ export function applySet(preset: string, set: ToggleSet): void {
       undone = true;
       if (!usable(preset)) { toast('info', t('已经换了预设，没有撤销。'), t('开关组合')); return; }
       write(Object.fromEntries(Object.keys(plan.changes).map((id) => [id, before[id]])));
+      if (held && settings().toggleHold?.avatar === held.avatar) settings().toggleHold = held;
       setActive(preset, was);
     },
   });
@@ -153,7 +206,10 @@ export async function createSet(preset: string, name: string): Promise<void> {
 export async function overwriteSet(preset: string, set: ToggleSet): Promise<void> {
   if (!usable(preset)) return;
   const states = current();
+  const was = { ...activeRec(preset)?.rest, ...set.states };
   if (!(await edit((s) => patchSet(s, preset, set.id, { states, at: stamp() })))) return;
+  const h = settings().toggleHold;
+  if (h && h.preset === preset && h.id === set.id) settings().toggleHold = foldHold(h, states, was);
   setActive(preset, { id: set.id, rest: {} });
   toast('success', t('已用现在的开关覆盖组合「{name}」。', { name: set.name }), t('开关组合'));
 }
@@ -204,11 +260,14 @@ export function installToggleSets(): void {
   };
   // 换预设会把开关换成文件里存的样子：重新认一次，不把它当成玩家改的
   if (e.OAI_PRESET_CHANGED_BEFORE) c.eventSource?.on?.(e.OAI_PRESET_CHANGED_BEFORE, () => { before ??= look(); });
-  if (e.OAI_PRESET_CHANGED_AFTER) c.eventSource?.on?.(e.OAI_PRESET_CHANGED_AFTER, () => { clearTimeout(timer); timer = setTimeout(() => { void settle(); }, 150); });
+  if (e.OAI_PRESET_CHANGED_AFTER) c.eventSource?.on?.(e.OAI_PRESET_CHANGED_AFTER, () => { clearTimeout(timer); timer = setTimeout(() => { timer = undefined; void settle().then(() => settled()); }, 150); });
+  flushPreset = async () => { if (timer === undefined) return; clearTimeout(timer); timer = undefined; await settle(); };
   if (e.PRESET_RENAMED) c.eventSource?.on?.(e.PRESET_RENAMED, async (x: { apiId?: string; oldName?: string; newName?: string }) => {
     if (x?.apiId !== 'openai' || !x.oldName || !x.newName) return;
     const { oldName, newName } = x as { oldName: string; newName: string };
-    clearTimeout(timer); before = null;
+    clearTimeout(timer); timer = undefined; before = null;
+    const h = settings().toggleHold;
+    if (h?.preset === oldName) { h.preset = newName; saveSettings(); }
     const was = activeRec(oldName);
     if (was) { setActive(newName, was); setActive(oldName, null); }
     // 一份组合都没有的预设不用写文件

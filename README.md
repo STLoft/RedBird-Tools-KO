@@ -4,7 +4,7 @@
 
 - 원본: [RebBirdTD/SillyTavern-RedBird-Tools](https://github.com/RebBirdTD/SillyTavern-RedBird-Tools) (제작자 **RedBird**)
 - 한국어 번역·수정: **STLoft**, 2026-12-24
-- 수정판 버전: **0.6.94-ko.9** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
+- 수정판 버전: **0.6.94-ko.10** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
 - 원본 전체 안내: [중국어](README.upstream.zh.md) / [영어](README.en.md)
 
 ## 설치
@@ -41,6 +41,14 @@
 - **Custom Preset Manager에서 가져오기**: 그 확장의 토글 프리셋을 복사합니다. 원본은 바뀌지 않으며, 가져온 뒤에는 그 확장을 꺼도 됩니다. 채팅별 연결 프리셋은 가져오지 않습니다.
 - 저장 위치: `data/사용자명/user/files/redbird-toggle-sets.json`
 
+### 캐릭터별 토글 구성
+
+`전역 도구상자 → 캐릭터` 표의 `토글 구성` 열에서 캐릭터마다 구성을 정합니다. 그 캐릭터가 쓰는 프리셋의 구성만 고를 수 있습니다.
+
+- 그 캐릭터의 대화를 열면 프리셋을 맞춘 뒤 구성을 적용합니다. 켜짐·꺼짐만 바뀌고 프리셋 파일은 그대로입니다.
+- 다른 캐릭터나 홈으로 가면 들어오기 전 상태로 되돌립니다. 대화 중에 직접 바꾼 토글은 되돌리지 않습니다.
+- 쓰는 프리셋에 그 구성이 없으면 적용하지 않고 표에 표시합니다.
+
 ## 번역 범위
 
 원본 번역 사전의 **2,179개 항목 전체**를 번역했습니다. 메뉴·도움말·오류·확인창·통계·슬래시 명령 도움말을 포함합니다. 한국어 자동 감지, 언어 선택, 단어 단위 줄바꿈도 추가했습니다.
@@ -64,6 +72,7 @@ RedBird 안의 업데이트 버튼은 이 수정판을 갱신하지 않고 안�
 - 채팅 이동 버튼 진하기 설정(ko.7에서 추가): `src/ui/jumpOpacity.ts`, `src/shell/Shell.tsx`, `src/shell/shell.css`
 - 상단바 자동 숨기기(ko.8에서 추가, 기본 꺼짐): `src/shell/navAuto.ts`, `src/core/navStep.ts`, `src/shell/older.ts`, `src/shell/shell.css`
 - 토글 구성(ko.9에서 추가): `src/core/toggleSets.ts`, `src/preset/toggleSets.ts`, `src/preset/ToggleSetRow.tsx`, `src/preset/preset.css`
+- 캐릭터별 토글 구성(ko.10에서 추가): `src/tools/env/cardToggles.ts`, `src/ui/pages/CardsTable.tsx`
 - 한국어 사전: `src/i18n/ko.json`
 - 한국어 감지·선택: `src/i18n/i18n.ts`, `src/index.tsx`
 - 한국어 줄바꿈 등 CSS: `src/i18n/korean.css`

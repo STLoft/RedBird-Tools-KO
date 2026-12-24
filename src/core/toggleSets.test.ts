@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addSet, importCpm, isModified, matchSet, movePreset, packToggleStore, parseToggleStore, patchSet, planApply, readCpm, removeSet, setsOf, type ToggleSet, type ToggleStore } from './toggleSets';
+import { addSet, foldHold, importCpm, isModified, matchSet, movePreset, packToggleStore, parseToggleStore, patchSet, planApply, readCpm, releaseHold, removeSet, setsOf, type ToggleSet, type ToggleStore } from './toggleSets';
 
 const set = (id: string, name: string, states: Record<string, boolean>): ToggleSet => ({ id, name, states, at: 'T' });
 let n = 0;
@@ -77,5 +77,20 @@ describe('toggle sets: copying from Custom Preset Manager', () => {
     expect(again.store).toBe(one.store);
     one.store.A[1].states.a = true;
     expect(cpm.A.default.a).toBe(false);
+  });
+});
+
+describe('角色卡专用的组合', () => {
+  const hold = { avatar: 'a.png', preset: 'P', id: 's1', before: { a: true, b: false }, after: { a: false, b: true }, active: null };
+  it('离卡只换回没被动过的，预设里没有了的不管', () => {
+    expect(releaseHold({ a: false, b: true, c: true }, hold)).toEqual({ a: true, b: false });
+    expect(releaseHold({ a: true, b: true }, hold)).toEqual({ b: false });
+    expect(releaseHold({ b: true }, hold)).toEqual({ b: false });
+  });
+  it('在卡里改了再覆盖组合：离卡时也换回进卡前的样子', () => {
+    const was = { a: false, b: true, c: true };
+    const now = { a: true, b: true, c: false, d: true };
+    const h = foldHold(hold, now, was);
+    expect({ ...now, ...releaseHold(now, h) }).toEqual({ a: true, b: false, c: true, d: true });
   });
 });

@@ -271,6 +271,8 @@ export interface RbtSettings {
   presetInfo: Record<string, SourceRecord>;
   /** 开关组合：每个预设现在用着哪一份（组合本身在 redbird-toggle-sets.json，见 preset/toggleSets.ts） */
   toggleActive?: Record<string, import('../core/toggleSets').ActiveSet>;
+  /** 正在聊的卡换上了专用的开关组合：进卡前是什么样（见 tools/env/cardToggles.ts） */
+  toggleHold?: import('../core/toggleSets').CardHold;
   /** Author + links per plugin folder name (on top of what its manifest says). */
   pluginInfo: Record<string, SourceRecord>;
   /** Author + links + series per worldbook name. */
@@ -338,6 +340,8 @@ export interface EnvProfile {
   updatedAt?: string;
   preset?: { api: string; name: string };
   model?: ModelChoice;
+  /** 开关组合：按 id 认，只在它所属的预设里有效。name 只在找不到时显示 */
+  toggles?: { id: string; name: string };
   /** 卡的美化：和这张卡聊天时整个界面换成这套酒馆主题（见 look/cardLook.ts）。 */
   theme?: string;
   /** 全局世界书在这张卡和默认不一样时：停用（false）/ 启用（true），按书名。只给这张卡用的书挂成附加世界书，不记在这里。 */

@@ -16,6 +16,10 @@ import { matchSearch } from '../../core/text';
 import { allCharacters, apiLabel, archiveVersion, presetApi, presetNames, setCardTheme, thumbnailUrl } from '../../tools/cards/cards';
 import { mayRevertCard, setCardPreset } from '../../preset/leave';
 import { globalValue, presetModel, profileOf, regexName, revertCard, setCardItem } from '../../tools/env/setup';
+import { cardToggles, globalToggles, presetFor, setCardToggles } from '../../tools/env/cardToggles';
+import { loadToggleSets, toggleStore } from '../../preset/toggleSets';
+import { isChatApi, psTick } from '../../preset/bridge';
+import { setsOf } from '../../core/toggleSets';
 import { loadThemes, LOOKS, stThemes, themesLoading } from '../../look/look';
 import { cardLookTick, globalLookLabel, lookLabel, RBT_LOOK } from '../../look/cardLook';
 import { envReport } from '../../tools/env/env';
@@ -230,6 +234,33 @@ function PresetCell({ r }: { r: Row }) {
   return <Pill text={p.name} onRemove={() => unbindPreset(r)} />;
 }
 
+/** 开关组合：只列这张卡会用的那个预设的。不在聊的卡下次进去才换上 */
+function TogglesCell({ r }: { r: Row }) {
+  const [open, setOpen] = useState(false);
+  const v = cardToggles(r.avatar);
+  if (v) {
+    const remove = () => { void setCardToggles(r.avatar, r.name, null); undoable(v.name, () => { void setCardToggles(r.avatar, r.name, v); }); };
+    return <Pill text={v.name} tone={v.missing ? 'warn' : undefined} sub={v.missing ? t('这个预设里没有这份组合，不会套用。') : undefined} onRemove={remove} />;
+  }
+  if (!isChatApi()) return <Dash />;
+  const preset = presetFor(r.avatar);
+  const list = open ? setsOf(toggleStore.value ?? {}, preset) : [];
+  const pick = async (s: { id: string; name: string }) => {
+    setOpen(false);
+    const now = await setCardToggles(r.avatar, r.name, s);
+    toast('success', t('已把「{name}」的专用开关组合设为「{label}」。{next}', { name: r.name, label: s.name, next: now ? t('现在已经换上。') : t('下次进这张卡时换上。') }), APP_NAME);
+  };
+  return (
+    <Popup title={t('「{name}」的专用开关组合', { name: r.name })} placeholder={t('搜索组合')} head={list.length ? t('预设「{name}」的组合', { name: preset }) : undefined} open={open} onClose={() => setOpen(false)} fixed cls="rbt-ct-addpick"
+      options={list.map((s) => ({ key: s.id, title: s.name, sub: t('开着 {n} 条，共 {all} 条', { n: Object.values(s.states).filter(Boolean).length, all: Object.keys(s.states).length }), onPick: () => { void pick(s); } }))}
+      bottom={open && !list.length ? <div class="rbt-menu-empty">{t('预设「{name}」还没有组合。在预设详情里可以新建或复制。', { name: preset })}</div> : undefined}>
+      <button type="button" class="rbt-ct-add" aria-expanded={open} aria-haspopup="listbox" onClick={() => setOpen(!open)}>
+        <i class="fa-solid fa-plus" aria-hidden="true" /> {t('选组合')}
+      </button>
+    </Popup>
+  );
+}
+
 function ModelCell({ r }: { r: Row }) {
   // 表里只写模型名（API 名太长），鼠标移上去看全称
   if (r.profile?.model) return <Pill text={r.profile.model.model} full={modelLabel(r.profile.model)} onRemove={() => unbindModel(r)} />;
@@ -271,7 +302,10 @@ function useRows(): Row[] {
   void envReport.value;
   void stThemes.value;
   void cardLookTick.value;
+  void toggleStore.value;
+  void psTick.value;
   useEffect(watchPersonas, []);
+  useEffect(() => { void loadToggleSets(); }, []);
   // 要知道记的美化还在不在
   useEffect(() => { if (!stThemes.value.length && !themesLoading.value) void loadThemes(); }, []);
   return buildRows();
@@ -352,8 +386,8 @@ function useEdges(): [preact.RefObject<HTMLDivElement>, string, () => void] {
 }
 
 /** 表头：列名，下面一行小字写全局用的是什么（没设专用的卡就用它），不在每一行重复。 */
-function Head({ k, g }: { k: PickKey; g: string }) {
-  return <th>{COL[k]}{g && <small class="rbt-ct-th-g" title={t('全局：{v}', { v: g })}>{t('全局：{v}', { v: g })}</small>}</th>;
+function Head({ k, g }: { k: PickKey | 'toggles'; g: string }) {
+  return <th>{k === 'toggles' ? t('开关组合') : COL[k]}{g && <small class="rbt-ct-th-g" title={t('全局：{v}', { v: g })}>{t('全局：{v}', { v: g })}</small>}</th>;
 }
 
 function globals(): Record<PickKey, string> {
@@ -378,13 +412,14 @@ function Table({ rows }: { rows: Row[] }) {
     <div ref={ref} class={`rbt-ct-scroll${edge}`} onScroll={measure}>
       <table class="rbt-ct-table">
         <thead>
-          <tr><th>{t('角色@@列')}</th><Head k="preset" g={g.preset} /><Head k="model" g={g.model} /><Head k="persona" g={g.persona} /><Head k="theme" g={g.theme} /><th>{COL.worlds}</th><th>{COL.regex}</th><th /></tr>
+          <tr><th>{t('角色@@列')}</th><Head k="preset" g={g.preset} /><Head k="toggles" g={globalToggles()} /><Head k="model" g={g.model} /><Head k="persona" g={g.persona} /><Head k="theme" g={g.theme} /><th>{COL.worlds}</th><th>{COL.regex}</th><th /></tr>
         </thead>
         <tbody>
           {rows.slice(0, n).map((r) => (
             <tr key={r.avatar} class={r.isCurrent ? 'current' : ''}>
               <td><Who r={r} /></td>
               <td><PresetCell r={r} /></td>
+              <td><TogglesCell r={r} /></td>
               <td><ModelCell r={r} /></td>
               <td><PersonaCell r={r} /></td>
               <td><ThemeCell r={r} /></td>

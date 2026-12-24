@@ -13,6 +13,7 @@ import { compact, shellOn } from '../shell/Shell';
 import { bump, gate, installPresetBridge, isChatApi, pm, psTick, ready, setGate, tokens } from './bridge';
 import { psMode } from './mode';
 import { installToggleSets } from './toggleSets';
+import { installCardToggles } from '../tools/env/cardToggles';
 import { PresetPage } from './Panel';
 import { currentPresetName } from '../tools/cards/cards';
 import { paramsOpen } from './Params';
@@ -60,6 +61,7 @@ export function installPresetPanel(): void {
   p.append(root);
   installPresetBridge();
   installToggleSets();
+  installCardToggles();
   render(h(Root, {}), root);
   setGate(redNow);
   let was = psMode.peek();

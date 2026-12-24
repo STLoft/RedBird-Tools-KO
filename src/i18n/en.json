@@ -2238,5 +2238,13 @@
   "另有 {n} 个预设已经不在了，它们的组合不复制。": "{n} more presets no longer exist, so their sets are not copied.",
   "只复制这个预设的（{n} 个）": "Copy for this preset only ({n})",
   "这个预设没有可复制的": "Nothing to copy for this preset",
-  "复制全部 {p} 个预设的（{n} 个）": "Copy for all {p} presets ({n})"
+  "复制全部 {p} 个预设的（{n} 个）": "Copy for all {p} presets ({n})",
+  "选组合": "Choose set",
+  "「{name}」的专用开关组合": "Toggle set for “{name}”",
+  "已把「{name}」的专用开关组合设为「{label}」。{next}": "Toggle set for “{name}” set to “{label}”. {next}",
+  "预设「{name}」的组合": "Sets in preset “{name}”",
+  "预设「{name}」还没有组合。在预设详情里可以新建或复制。": "Preset “{name}” has no toggle sets yet. Save or copy one on the preset page.",
+  "这个预设里没有这份组合，不会套用。": "Not in this preset",
+  "开关组合换成「{name}」": "switched the toggle set to “{name}”",
+  "（{n} 条已经不在预设里，跳过）": " ({n} prompts no longer in the preset were skipped)"
 }

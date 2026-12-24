@@ -18,6 +18,7 @@ import { refreshEnv } from './env';
 import { activeConnection, apiConnected, currentModel, modelLabel, modelsApply, sameModel, type ModelChoice } from '../model';
 import { openDrawer } from '../../shell/drawers';
 import { mark } from '../../st/perf';
+import { syncCardToggles } from './cardToggles';
 import { bookOwners, globalRegex, globalWorlds, inTurn, modelFor, moveTo, owed, ownBooks, liveValue, overriddenKeys, profileOf, recordBaseline, wear } from './setup';
 
 export interface PluginNeed { id: string; name: string; status: 'disabled' | 'missing' }
@@ -192,6 +193,7 @@ export function autoApplyOnSwitch(openStatus: () => void): Promise<void> {
   return inTurn(async () => {
     if (!char) {
       if (settings().baseline) await moveTo(null, {}, [], { inChatLoad: true });
+      await syncCardToggles();
       return;
     }
     if (my !== switchSeq) return;
@@ -275,6 +277,9 @@ async function applyForCard(char: Any, openStatus: () => void): Promise<void> {
   mark(`换配套开始${plan.preset ? `（要换预设「${plan.preset}」）` : ''}`);
   try {
     first = [...imported, ...(await applyPlan(plan, { deferModel: true, onModel: (more) => { later = more; both(); mark(`后台换模型做完${more.length ? '：' + more.join('；') : '（不用换）'}`); } }))];
+    // 预设换好以后再换开关：组合是跟着预设的
+    const set = await syncCardToggles();
+    if (set) first.push(set);
   } finally {
     applyingPreset.value = null;
   }

@@ -92,6 +92,26 @@ export function matchSet(list: ToggleSet[], now: States, prefer = ''): ToggleSet
   return fits.find((s) => s.id === prefer) ?? fits[0];
 }
 
+// —— 角色卡专用的组合 ——
+
+/** 进卡时换上了哪张卡的哪一份：before / after 只记换过的条目，离卡时换回。active：进卡前用着的那份 */
+export interface CardHold { avatar: string; preset: string; id: string; before: States; after: States; active: ActiveSet | null }
+
+/** 离卡时要换回的：还是换上那样的才换回，玩家自己动过的不碰 */
+export const releaseHold = (now: States, h: Pick<CardHold, 'before' | 'after'>): States =>
+  Object.fromEntries(Object.entries(h.before).filter(([id, on]) => has(now, id) && now[id] === h.after[id] && now[id] !== on));
+
+/** 在这张卡里覆盖了专用的那份：改动成了这份组合的一部分，离卡时也要换回。was：覆盖前应该是什么样 */
+export function foldHold(h: CardHold, now: States, was: States): CardHold {
+  const before = { ...h.before }, after = { ...h.after };
+  for (const [id, on] of Object.entries(now)) {
+    if (!has(was, id) || was[id] === on) continue;
+    if (!has(before, id)) before[id] = was[id];
+    if (before[id] === on) { delete before[id]; delete after[id]; } else after[id] = on;
+  }
+  return { ...h, before, after };
+}
+
 // —— 从 Custom Preset Manager 复制 ——
 
 /** 它的格式：预设名 → 组合名 → { identifier: 开没开 }。文件里是 { version: 1, presets }；更早的版本在酒馆设置里，两边都有时以设置里的为准（和它自己一样） */
