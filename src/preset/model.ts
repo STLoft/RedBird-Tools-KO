@@ -127,6 +127,22 @@ export function dropRow(units: Unit[], rows: Row[], from: number, at: number, op
   return { order: list.flatMap((u) => u.ids), groupOf };
 }
 
+/** 画出来的行：展开的组后面跟着它的条目 */
+export interface Line { row: Row; u: Unit; item?: Item }
+export const rowsOf = (units: Unit[], open: (g: string) => boolean): Line[] => units.flatMap((u): Line[] => (u.kind === 'one' ? [{ row: { kind: 'item', id: u.item.p.identifier }, u, item: u.item }]
+  : [{ row: { kind: 'group', id: u.g.id }, u }, ...(open(u.g.id) ? u.items.map((item): Line => ({ row: { kind: 'item', id: item.p.identifier, group: u.g.id }, u, item })) : [])]));
+
+/** 拖选中的一条，其他选中的（ids）一起过去，排在一起，先后和原来一样，进同一个组。拖组标题只挪那一组 */
+export function dropRows(units: Unit[], rows: Row[], ids: string[], from: number, at: number, open: (g: string) => boolean, out = false): ReturnType<typeof dropRow> {
+  const r = dropRow(units, rows, from, at, open, out);
+  const row = rows[from];
+  if (!r || row.kind === 'group' || !ids.includes(row.id)) return r;
+  const set = new Set(ids);
+  const block = flatten(units).filter((i) => !i.loose && set.has(i.p.identifier)).map((i) => i.p.identifier);
+  const order = r.order.flatMap((id) => (id === row.id ? block : set.has(id) ? [] : [id]));
+  return { order, groupOf: { ...r.groupOf, ...Object.fromEntries(block.map((id) => [id, r.groupOf[row.id]])) } };
+}
+
 const PROMPT_DEFAULTS: Partial<Prompt> = { name: '', role: 'system', content: '', injection_position: 0, injection_depth: 4, injection_order: 100, injection_trigger: [], forbid_overrides: false };
 const samePrompt = (a: Prompt, b: Prompt) => Object.entries(PROMPT_DEFAULTS).every(([k, d]) => {
   const x = (a as unknown as Record<string, unknown>)[k] ?? d, y = (b as unknown as Record<string, unknown>)[k] ?? d;

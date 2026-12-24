@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildUnits, dropRow, filterUnits, flatten, offByGroup, presetChanged, readGroups, type Groups, type Prompt, type Row } from './model';
+import { buildUnits, dropRow, dropRows, filterUnits, flatten, offByGroup, presetChanged, readGroups, type Groups, type Prompt, type Row } from './model';
 
 const P = (id: string, x: Partial<Prompt> = {}): Prompt => ({ identifier: id, name: id, content: `内容${id}`, ...x });
 const prompts = ['a', 'b', 'c', 'd', 'e', 'x'].map((i) => P(i));
@@ -52,6 +52,21 @@ describe('dropRow', () => {
   });
   it('keeps every entry exactly once', () => {
     for (let f = 0; f < rows.length; f++) for (let a = 0; a <= rows.length; a++) { const r = drop(f, a); if (r) expect([...r.order].sort()).toEqual(['a', 'b', 'c', 'd', 'e']); }
+  });
+});
+
+describe('dropRows', () => {
+  const many = (ids: string[], from: number, at: number, out = false) => dropRows(units, rows, ids, from, at, (g) => g === 'g', out);
+  it('moves the picked entries together and keeps their own order', () => {
+    expect(many(['d', 'a'], 4, 3)).toMatchObject({ order: ['b', 'a', 'd', 'c', 'e'], groupOf: { a: 'g', d: 'g', b: 'g' } });
+    expect(many(['b', 'd'], 2, 0)).toMatchObject({ order: ['b', 'd', 'a', 'c', 'e'], groupOf: { b: undefined, d: undefined, c: 'g' } });
+  });
+  it('moves only the grabbed one when it is not picked, or a whole group', () => {
+    expect(many(['b', 'c'], 0, 5)?.order).toEqual(['b', 'c', 'd', 'a', 'e']);
+    expect(many(['a', 'e'], 5, 0)?.order).toEqual(['e', 'a', 'b', 'c', 'd']);
+  });
+  it('keeps every entry once wherever the block lands', () => {
+    for (const ids of [['a', 'c'], ['b', 'd', 'e'], ['a', 'b', 'c', 'd', 'e']]) for (let f = 0; f < rows.length; f++) for (let a = 0; a <= rows.length; a++) { const r = many(ids, f, a); if (r) expect([...r.order].sort()).toEqual(['a', 'b', 'c', 'd', 'e']); }
   });
 });
 

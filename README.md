@@ -51,6 +51,17 @@
 - 다른 캐릭터나 홈으로 가면 들어오기 전 상태로 되돌립니다. 대화 중에 직접 바꾼 토글은 되돌리지 않습니다.
 - 쓰는 프리셋에 그 구성이 없으면 적용하지 않고 표에 표시합니다.
 
+## 프롬프트를 다른 프리셋으로 복사
+
+**전역 도구상자 › 프리셋 › 프리셋 선택 › 프롬프트 › 관리**에서 프롬프트를 고르고 **다른 프리셋으로 복사**를 누릅니다. 하나만 복사할 때는 프롬프트 옆 **⋯** 메뉴에도 있습니다. 사용 중이 아닌 프리셋에서도 고를 수 있습니다.
+
+- 복사할 프리셋을 고르면 그 프리셋의 목록이 나옵니다. 오른쪽 손잡이를 끌어 넣을 위치를 정합니다. 체크한 항목은 함께 움직입니다.
+- 이름·내용·역할·삽입 위치를 그대로 복사하며, **꺼진 상태로** 들어갑니다. 이름이 같은 프롬프트가 있어도 덮어쓰지 않습니다. 대화 내역·캐릭터 설명처럼 자동으로 채워지는 항목은 제외합니다.
+- 사용 중이 아닌 프리셋에는 바로 저장됩니다. 사용 중인 프리셋에는 목록에만 추가되므로 **저장**을 눌러야 파일에 반영됩니다.
+- 복사 직후 나오는 알림을 누르면 되돌립니다.
+
+‘관리’에서 순서를 바꿀 때도 고른 프롬프트를 한꺼번에 끌어 옮길 수 있습니다.
+
 ## 번역 범위
 
 원본 번역 사전의 **2,179개 항목 전체**를 번역했습니다. 메뉴·도움말·오류·확인창·통계·슬래시 명령 도움말을 포함합니다. 한국어 자동 감지, 언어 선택, 단어 단위 줄바꿈도 추가했습니다.
@@ -75,6 +86,7 @@ RedBird 안의 업데이트 버튼은 이 수정판을 갱신하지 않고 안�
 - 상단바 자동 숨기기(ko.8에서 추가, 기본 꺼짐): `src/shell/navAuto.ts`, `src/core/navStep.ts`, `src/shell/older.ts`, `src/shell/shell.css`
 - 토글 구성(ko.9에서 추가): `src/core/toggleSets.ts`, `src/preset/toggleSets.ts`, `src/preset/ToggleSetRow.tsx`, `src/preset/preset.css`
 - 캐릭터별 토글 구성(ko.10에서 추가): `src/tools/env/cardToggles.ts`, `src/ui/pages/CardsTable.tsx`
+- 다른 프리셋으로 복사, 여러 개 끌어 옮기기(ko.12에서 추가): `src/core/promptCopy.ts`, `src/preset/copyPrompts.ts`, `src/preset/CopySheet.tsx`, `src/preset/model.ts`, `src/preset/Panel.tsx`, `src/preset/View.tsx`
 - 한국어 사전: `src/i18n/ko.json`
 - 한국어 감지·선택: `src/i18n/i18n.ts`, `src/index.tsx`
 - 한국어 줄바꿈 등 CSS: `src/i18n/korean.css`

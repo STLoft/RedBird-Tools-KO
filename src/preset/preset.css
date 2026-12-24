@@ -144,6 +144,20 @@ button.rbt-ps-grip:hover { color: var(--t1); }
 button.rbt-ps-grip:focus-visible { outline: 2px solid var(--accent); border-radius: 6px; }
 .rbt-ps-dropline { position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 1px; background: var(--accent); pointer-events: none; z-index: 2; }
 
+/* 一起拖几条：线的左头写着条数 */
+.rbt-ps-dropline[data-n]::after { content: attr(data-n); position: absolute; left: 0; top: -9px; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: var(--accent); color: #fff; font-size: 12px; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* 复制到其他预设 */
+.rbt-ps.rbt-ps-copy { gap: 10px; min-height: min(440px, 60vh); padding: 0; }
+.rbt-ps-copyscroll { max-height: 48vh; overflow-y: auto; overscroll-behavior: contain; border-radius: var(--rbd-r-m); }
+.rbt-ps-pick.still { gap: 10px; min-height: 38px; padding-right: 12px; }
+.rbt-ps-pick.still:not(.group):hover { background: none; }
+.rbt-ps-pick.still .rbt-wi-name { color: var(--t2); font-weight: 400; }
+.rbt-ps-pick.fresh { box-shadow: inset 3px 0 0 var(--accent); }
+.rbt-ps-copyend { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.rbt-ps-copyend > small { flex: 1; min-width: 0; line-height: 1.45; }
+.rbt-ps-copyend > .rbt-btn { flex: none; min-height: 36px; white-space: nowrap; }
+
 /* 参数设置 */
 .rbt-ps-gs section + section { margin-top: 20px; }
 .rbt-ps-gs h4 { margin-top: 0; }

@@ -2247,5 +2247,21 @@
   "这个预设里没有这份组合，不会套用。": "Not in this preset",
   "开关组合换成「{name}」": "switched the toggle set to “{name}”",
   "（{n} 条已经不在预设里，跳过）": " ({n} prompts no longer in the preset were skipped)",
-  "组合只记每条提示词开没开，存在红鸟里。要写进预设文件，点下面的「提示词」再保存。": "Sets only store on/off states in RedBird. To write them to the preset file, open Prompts below and save."
+  "组合只记每条提示词开没开，存在红鸟里。要写进预设文件，点下面的「提示词」再保存。": "Sets only store on/off states in RedBird. To write them to the preset file, open Prompts below and save.",
+  "复制到其他预设": "Copy to another preset",
+  "选择目标预设": "Choose a preset to copy to",
+  "选中的内容都由酒馆自动填写，不能复制。": "Everything selected is filled in by SillyTavern and cannot be copied.",
+  "文件里没有存顺序。先换成它、保存一次，再复制。": "No order is stored. Switch to this preset and save it once first.",
+  "没有其他预设。": "There are no other presets.",
+  "拖右边的把手放到想要的位置。勾着的一起移动。": "Drag the handle to choose the position. Checked prompts move together.",
+  "拖右边的把手放到想要的位置。": "Drag the handle to choose the position.",
+  "复制过去的先关着，原来的提示词不变。": "Copies start turned off. The originals stay as they are.",
+  "要写进预设文件，复制后点「保存」。": "To write them to the preset file, use Save after copying.",
+  "{n} 条由酒馆自动填写，不复制。": "{n} filled in by SillyTavern will be skipped.",
+  "复制 {n} 条": "Copy {n}",
+  "没能写进预设，什么都没改。请再试一次。（{msg}）": "Could not write to the preset. Nothing was changed. Try again. ({msg})",
+  "「{name}」刚才有变化，没有复制。请重新排一次位置。": "“{name}” changed in the meantime, so nothing was copied. Choose the position again.",
+  "已把 {n} 条加进「{name}」，都先关着。点「保存」才写进预设文件。点这里撤销。": "Added {n} to “{name}”, turned off. Use Save to write them to the preset file. Click here to undo.",
+  "已把 {n} 条复制到「{name}」，都先关着。点这里撤销。": "Copied {n} to “{name}”, turned off. Click here to undo.",
+  "已撤销，从「{name}」里拿掉了复制的 {n} 条。": "Undone. Removed the {n} copied prompts from “{name}”."
 }
