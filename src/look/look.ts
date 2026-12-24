@@ -9,6 +9,7 @@ import { ctx, saveSettings, settings, toast, escHtml } from '../st/st';
 import { LOOK_COPY, LOOK_NAME } from '../ui/copy';
 import { quoteChoice, quoteColor, QUOTE_NONE, type LookKind } from '../core/quote';
 import type { BgMask } from '../core/bgMask';
+import { pickThemeAccent } from '../core/themeAccent';
 import { maskPreview, refreshShade } from './bgShade';
 
 export const ACCENTS: { id: string; label: string; color: string }[] = [
@@ -42,6 +43,10 @@ let switching = false;
 /** Bumped when the ST theme in use changes, so views re-read it. */
 export const themeTick = signal(0);
 export const accentId = signal('blue');
+/** 强调色「主题色」的 id：跟着酒馆主题的引号颜色。只在没用自带美化时起作用。 */
+export const ACCENT_THEME = 'theme';
+/** 「主题色」现在是什么颜色（给设置里的圆点用）。 */
+export const themeAccent = signal('');
 /** 对白颜色（core/quote.ts 的 id），null = 不上色。 */
 export const quoteId = signal<string | null>(null);
 
@@ -61,7 +66,7 @@ export function applyLook(): void {
   const shown = lookShown();
   root.classList.toggle('rbt-look', shown);
   for (const l of LOOKS) root.classList.toggle(`rbt-look-${l.id}`, shown && eff === l.id && l.id !== 'dark');
-  root.style.setProperty('--rbd-accent', accentColor());
+  if (accentId.value !== ACCENT_THEME || shown) root.style.setProperty('--rbd-accent', accentColor());
   // 对白颜色：同一种颜色在三套美化上各用调好的那个值（写在 <html> 上，盖过 look.css 里的默认）
   quoteId.value = quoteChoice(s.quoteColor);
   const qc = shown ? quoteColor(quoteId.value, eff as LookKind) : null;
@@ -184,7 +189,7 @@ function solidSurface(): void {
     }
   };
   // 开着自带美化时，底色是自带美化的实色（写在 CSS 里；行内样式会压过它，所以要拿掉）
-  if (lookShown() || !document.body) { set('', ''); ink(''); return; }
+  if (lookShown() || !document.body) { set('', ''); ink(''); syncThemeAccent(null, null); return; }
   const v = surfaceVars();
   const text = rgba(v.body);
   const lightText = !text || (0.299 * text[0] + 0.587 * text[1] + 0.114 * text[2]) > 128;
@@ -208,9 +213,25 @@ function solidSurface(): void {
   };
   const panelInk = fix(panel || v.tint);
   ink(panelInk);
+  syncThemeAccent(rgba(panel || v.tint), panelInk ? INK[panelInk] : text);
   // 灰字是字色调淡出来的，正文看得清、调淡后可能就看不清：在面板和面板上的卡片上量，不够 4.5:1 就调深
   const t3 = grayNeed([[panel || v.tint, panelInk ? INK[panelInk] : text]]);
   set(panel, panel || v.tint, t3 > T3 ? `${Math.round(Math.max(T2, Math.min(1, t3 + 0.14)) * 100)}%` : '', t3 > T3 ? `${Math.round(t3 * 100)}%` : '');
+}
+
+/** 强调色选了「主题色」：换成酒馆主题的引号颜色，按钮上的字跟着换深浅。panel 是 null = 在用自带美化，不跟。 */
+function syncThemeAccent(panel: readonly number[] | null, text: readonly number[] | null): void {
+  const root = document.documentElement;
+  const quote = panel ? rgba(getComputedStyle(root).getPropertyValue('--SmartThemeQuoteColor')) : null;
+  const pick = panel ? pickThemeAccent(quote, text, panel, contrast) : null;
+  themeAccent.value = pick?.accent ?? '';
+  const use = accentId.value === ACCENT_THEME ? pick : null;
+  root.classList.toggle('rbt-accent-theme', !!use);
+  // 值没变就不写：写 <html style> 会再触发 watchSurface
+  const put = (k: string, v: string) => { if (root.style.getPropertyValue(k) !== v) { if (v) root.style.setProperty(k, v); else root.style.removeProperty(k); } };
+  put('--rbd-on-accent', use?.on ?? '');
+  put('--rbd-accent-ink', use?.ink ?? '');
+  if (accentId.value === ACCENT_THEME) put('--rbd-accent', use?.accent ?? accentColor());
 }
 
 /** 面板换成深色 / 浅色字时的字色（和 look.css 的 rbt-ink-* 一样）。 */

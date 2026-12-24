@@ -37,6 +37,14 @@ export function scaleSpace(prop, value, selector, square = false) {
   return value;
 }
 
+/** 强调色底上的白字：选「主题色」时底色可能很浅，字要能换成深色（见 src/core/themeAccent.ts） */
+const ON_ACCENT = /^(?:var\(--(?:rbd-)?accent[,)]|color-mix\(in srgb, var\(--(?:rbd-)?accent[,)].*\b8\d%, #fff\)$)/;
+export function onAccent(color, backgrounds) {
+  // 强调色的字（链接）：浅色主题色直接当字看不清，用调深过的
+  if (/^var\(--(?:rbd-)?accent(?:,[^()]*)?\)$/.test(color)) return `var(--rbd-accent-ink, ${color})`;
+  return color === '#fff' && backgrounds.some((b) => ON_ACCENT.test(b)) ? 'var(--rbd-on-accent, #fff)' : color;
+}
+
 export default function fontScale() {
   return {
     postcssPlugin: 'rbt-font-scale',
@@ -46,8 +54,10 @@ export default function fontScale() {
         const own = rule.nodes.filter((x) => x.type === 'decl');
         const heights = new Set(own.filter((x) => /^(?:min-)?height$/.test(x.prop)).map((x) => x.value));
         const squares = new Set(own.filter((x) => /^(?:min-)?width$/.test(x.prop) && heights.has(x.value)));
+        const bgs = own.filter((x) => /^background(?:-color)?$/.test(x.prop)).map((x) => x.value);
         for (const d of own) {
           if (d.prop === 'font-size') d.value = scaleFont(d.value, rule.selector);
+          else if (d.prop === 'color') d.value = onAccent(d.value, bgs);
           else if (!d.prop.startsWith('--')) d.value = scaleSpace(d.prop, d.value, rule.selector, squares.has(d));
         }
       });

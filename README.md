@@ -4,7 +4,7 @@
 
 - 원본: [RebBirdTD/SillyTavern-RedBird-Tools](https://github.com/RebBirdTD/SillyTavern-RedBird-Tools) (제작자 **RedBird**)
 - 한국어 번역·수정: **STLoft**, 2026-12-24
-- 수정판 버전: **0.6.94-ko.4** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
+- 수정판 버전: **0.6.94-ko.5** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
 - 원본 전체 안내: [중국어](README.upstream.zh.md) / [영어](README.en.md)
 
 ## 설치
@@ -26,6 +26,7 @@
 - 전용 테마는 **전역 도구상자 › 테마**에서 따로 고릅니다.
 - 홈 화면의 **한 줄 캐릭터 수**는 검색창 옆 버튼에서 고릅니다. PC는 3~8개, 휴대폰은 1~4개이며 따로 기억합니다. 자리가 모자라면 고른 수보다 적게 보입니다.
 - RedBird 화면의 글씨 크기는 왼쪽 메뉴 맨 아래 **⋯** 또는 확장 설정의 **화면** 칸에서 `−` `+`로 바꿉니다. 75~125%이며 브라우저마다 따로 기억합니다. 100%보다 작게 하면 버튼과 여백도 함께 줄어듭니다. 채팅 본문은 실리태번의 글꼴 크기를 따릅니다.
+- 버튼·스위치의 강조 색상은 **전역 도구상자 › 테마 › 전역 테마**에서 바꿉니다. **테마 색**을 고르면 지금 쓰는 실리태번 테마의 인용문 색을 따라갑니다.
 - 상단 메뉴나 화면 배치를 바꾸는 다른 확장, 사용자 CSS는 3열 UI·전용 테마와 겹칠 수 있습니다. 화면이 어색하면 그쪽을 먼저 꺼 보세요.
 
 ## 번역 범위
@@ -46,6 +47,7 @@ RedBird 안의 업데이트 버튼은 이 수정판을 갱신하지 않고 안�
 
 - 홈 화면의 한 줄 캐릭터 수 설정(ko.2에서 추가): `src/shell/homeCols.ts`, `src/shell/Home.tsx`, `src/shell/shell.css`
 - RedBird 글씨 크기 설정(ko.3에서 추가): `src/ui/fontSize.ts`, `scripts/font-scale.mjs`(빌드할 때 글자 크기·여백에 배율을 곱함), `src/ui/density.css`
+- 강조 색상 ‘테마 색’(ko.5에서 추가): `src/core/themeAccent.ts`, `src/ui/themeAccent.css`, `src/look/look.ts`, `src/ui/pages/Looks.tsx`
 - 한국어 사전: `src/i18n/ko.json`
 - 한국어 감지·선택: `src/i18n/i18n.ts`, `src/index.tsx`
 - 한국어 줄바꿈 등 CSS: `src/i18n/korean.css`

@@ -7,7 +7,7 @@ import { cssMask, MASK_COLORS, type MaskMode } from '../../core/bgMask';
 import { ON_IMAGE_TEXT, QUOTE_COLORS, quoteColor, type LookKind } from '../../core/quote';
 import { t } from '../../i18n/i18n';
 import { bgImage, bgMaskNow } from '../../look/bgShade';
-import { ACCENTS, accentId, currentMask, currentStTheme, loadThemes, LOOKS, lookId, lookOn, quoteId, READ_WIDTHS, readWidth, setAccent, setBgMask, setQuoteColor, setReadWidth, setStChatWidth, stChatWidth, stThemes, themesLoading, useBuiltInLook, useStTheme, type StTheme } from '../../look/look';
+import { ACCENT_THEME, ACCENTS, accentId, currentMask, currentStTheme, loadThemes, LOOKS, lookId, lookOn, quoteId, READ_WIDTHS, readWidth, setAccent, setBgMask, setQuoteColor, setReadWidth, setStChatWidth, stChatWidth, stThemes, themeAccent, themesLoading, useBuiltInLook, useStTheme, type StTheme } from '../../look/look';
 import { openDrawer } from '../../shell/drawers';
 import { mesLayoutOn, setMesLayout } from '../../shell/mesActions';
 import { compact, shellOn } from '../../shell/Shell';
@@ -161,6 +161,24 @@ function ChatWidthRow() {
   );
 }
 
+/** 强调色。用酒馆主题时多一个「主题色」：跟着主题的引号颜色 */
+function AccentRow({ builtIn }: { builtIn: boolean }) {
+  const cur = builtIn && accentId.value === ACCENT_THEME ? ACCENTS[0].id : accentId.value;
+  const themed = cur === ACCENT_THEME;
+  return (
+    <LookRow k={t('强调色')}>
+      <div class="rbt-look-dots">
+        {!builtIn && (
+          <button type="button" class={`rbt-accent-themebtn ${themed ? 'on' : ''}`} title={t('跟着现在的主题（引号的颜色）')} aria-pressed={themed} style={{ '--c': themeAccent.value || 'var(--SmartThemeQuoteColor)' }} onClick={() => setAccent(ACCENT_THEME)}>
+            <i aria-hidden="true" />{t('主题色')}
+          </button>
+        )}
+        {ACCENTS.map((a) => <Dot key={a.id} c={a.color} label={a.label} on={cur === a.id} onClick={() => setAccent(a.id)} />)}
+      </div>
+    </LookRow>
+  );
+}
+
 const WIDTH_NAMES = { normal: t('适中'), wide: t('宽'), full: t('铺满') };
 
 export function GlobalLook({ list }: { list: StTheme[] }) {
@@ -172,9 +190,7 @@ export function GlobalLook({ list }: { list: StTheme[] }) {
         <LookPicker list={list} />
         {look ? <>
           <Preview look={look} />
-          <LookRow k={t('强调色')}>
-            <div class="rbt-look-dots">{ACCENTS.map((a) => <Dot key={a.id} c={a.color} label={a.label} on={accentId.value === a.id} onClick={() => setAccent(a.id)} />)}</div>
-          </LookRow>
+          <AccentRow builtIn />
           <LookRow k={t('对白颜色')}>
             <div class="rbt-look-dots">
               <button type="button" class={`rbt-accent-dot rbt-quote-none ${quoteId.value ? '' : 'on'}`} title={t('不上色')} aria-label={t('不上色')} aria-pressed={!quoteId.value} onClick={() => setQuoteColor(null)} />
@@ -184,7 +200,10 @@ export function GlobalLook({ list }: { list: StTheme[] }) {
           <BackgroundRow />
           {/* 手机屏幕本来就窄，正文总是铺满，这一项只在电脑上有用 */}
           {!compact.value && <LookRow k={t('阅读宽度')}><Seg label={t('阅读宽度')} value={readWidth.value} onChange={setReadWidth} options={READ_WIDTHS.map((w) => ({ id: w.id, label: WIDTH_NAMES[w.id] }))} /></LookRow>}
-        </> : shellOn.value && !compact.value && <ChatWidthRow />}
+        </> : <>
+          <AccentRow builtIn={false} />
+          {shellOn.value && !compact.value && <ChatWidthRow />}
+        </>}
         {/* 只在用红鸟适配美化时生效：用别的美化时不摆出来 */}
         {shellOn.value && look && (
           <label class="rbt-look-toggle">

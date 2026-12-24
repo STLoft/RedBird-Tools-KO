@@ -1,0 +1,18 @@
+/* 强调色「主题色」（韩文版新增，见 core/themeAccent.ts）。
+   按钮上的白字在构建时换成 --rbd-on-accent（scripts/font-scale.mjs）；这里是勾选标记和开关的圆点。 */
+html.rbt-accent-theme .rbt-hcard.selected .rbt-hcard-check,
+html.rbt-accent-theme .rbt-mbar-check:is(.some, .all),
+html.rbt-accent-theme :is(.rbt-hcard.selected .rbt-hcard-check, .rbt-mbar-check:is(.some, .all)) > i { color: var(--rbd-on-accent, #fff); }
+html.rbt-accent-theme .rbt-pickrow.rbt-pickrow input[type='checkbox']:checked::before,
+html.rbt-accent-theme input.rbt-cb.rbt-cb[type='checkbox']:checked::before { box-shadow: inset 1em 1em var(--rbd-on-accent, #fff); }
+html.rbt-accent-theme .rbt-switch input:checked + span::before { background: var(--rbd-on-accent, #fff); }
+
+/* 「主题色」按钮：圆点加名字（手机上没有悬停提示，只放圆点看不出是什么） */
+.rbt-accent-themebtn.rbt-accent-themebtn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 10px 3px 6px;
+  border: 0; border-radius: 999px; background: var(--g2, transparent); color: var(--t1); font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t1) 18%, transparent);
+}
+.rbt-accent-themebtn > i { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t1) 22%, transparent); }
+.rbt-accent-themebtn.rbt-accent-themebtn.on { box-shadow: inset 0 0 0 2px var(--c); font-weight: 600; }
+@media (max-width: 1000px) { .rbt-accent-themebtn.rbt-accent-themebtn { min-height: 36px; padding: 4px 14px 4px 8px; } }
