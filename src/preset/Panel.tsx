@@ -34,6 +34,7 @@ import {
 import { buildUnits, dropRow, filterUnits, flatten, sends, type Filter, type Group, type GroupUnit, type Item, type Prompt, type Row, type Unit } from './model';
 import { ParamsRow, paramsOpen } from './Params';
 import { savedUnits, ViewPrompts } from './View';
+import { ToggleSetRow } from './ToggleSetRow';
 
 const STEP = 60;
 /** 展开着的组和条目：关掉面板再打开还在，换预设就清掉 */
@@ -124,6 +125,7 @@ export function PresetPage({ name, phone, embedded, onMoved, onGone }: {
           {tabs.map(([id, label, n]) => <button key={id} type="button" role="tab" aria-selected={at === id} class={at === id ? 'active' : ''} onClick={() => setTab(id)}>{label}{n !== undefined && <span class="rbt-ps-tabn">{n}</span>}</button>)}
         </div>
       )}
+      {at === 'prompts' && !managing && (live || saved) && <ToggleSetRow name={name} live={live} />}
       {at === 'prompts' && (live ? <PromptsTab name={name} phone={phone} managing={managing} setManaging={setManaging} /> : saved && <ViewPrompts key={name} units={saved} phone={phone} />)}
       {at === 'regex' && <PresetRegex key={name} name={name} phone={phone} using={using} managing={managing} setManaging={setManaging} />}
       {at === 'scripts' && <PresetScriptsSection name={name} />}

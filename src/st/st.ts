@@ -269,6 +269,8 @@ export interface RbtSettings {
   autoImportWorld: boolean;
   /** Author + links per preset name. */
   presetInfo: Record<string, SourceRecord>;
+  /** 开关组合：每个预设现在用着哪一份（组合本身在 redbird-toggle-sets.json，见 preset/toggleSets.ts） */
+  toggleActive?: Record<string, import('../core/toggleSets').ActiveSet>;
   /** Author + links per plugin folder name (on top of what its manifest says). */
   pluginInfo: Record<string, SourceRecord>;
   /** Author + links + series per worldbook name. */

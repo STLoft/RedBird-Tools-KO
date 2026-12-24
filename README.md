@@ -4,7 +4,7 @@
 
 - 원본: [RebBirdTD/SillyTavern-RedBird-Tools](https://github.com/RebBirdTD/SillyTavern-RedBird-Tools) (제작자 **RedBird**)
 - 한국어 번역·수정: **STLoft**, 2026-12-24
-- 수정판 버전: **0.6.94-ko.8** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
+- 수정판 버전: **0.6.94-ko.9** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
 - 원본 전체 안내: [중국어](README.upstream.zh.md) / [영어](README.en.md)
 
 ## 설치
@@ -29,6 +29,18 @@
 - 버튼·스위치의 강조 색상은 **전역 도구상자 › 테마 › 전역 테마**에서 바꿉니다. **테마 색**을 고르면 지금 쓰는 실리태번 테마의 인용문 색을 따라갑니다.
 - 상단 메뉴나 화면 배치를 바꾸는 다른 확장, 사용자 CSS는 3열 UI·전용 테마와 겹칠 수 있습니다. 화면이 어색하면 그쪽을 먼저 꺼 보세요.
 
+## 토글 구성
+
+프리셋의 프롬프트 켜짐·꺼짐 조합을 이름 붙여 저장하고 골라서 적용합니다. **전역 도구상자 › 프리셋 › 프리셋 선택 › 프롬프트** 탭에 있습니다(Chat Completion 전용).
+
+- **새 구성 저장**: 지금 켜짐·꺼짐 상태를 새 구성으로 저장합니다. 선택칸에서 구성을 고르면 바로 적용됩니다.
+- 적용한 뒤 토글을 직접 바꾸면 **수정됨**이 표시되고 **구성 덮어쓰기** 버튼이 나옵니다. 이름 변경·삭제는 선택칸 목록의 연필·휴지통입니다.
+- 구성은 프리셋마다 따로 보관하며 켜짐·꺼짐만 바꿉니다. 본문·순서·그룹·모델·API 설정은 그대로입니다. 구성에 없는 프롬프트는 지금 상태를 유지하고, 프리셋에서 없어진 프롬프트는 건너뛰고 알려 줍니다.
+- **구성 저장과 프리셋 저장은 다릅니다.** 구성은 RedBird에만 저장됩니다. 프리셋 파일에 반영하려면 화면 위의 **저장**을 누르세요.
+- 사용 중이 아닌 프리셋에서는 구성 목록을 보고 이름 변경·삭제·가져오기만 할 수 있습니다.
+- **Custom Preset Manager에서 가져오기**: 그 확장의 토글 프리셋을 복사합니다. 원본은 바뀌지 않으며, 가져온 뒤에는 그 확장을 꺼도 됩니다. 채팅별 연결 프리셋은 가져오지 않습니다.
+- 저장 위치: `data/사용자명/user/files/redbird-toggle-sets.json`
+
 ## 번역 범위
 
 원본 번역 사전의 **2,179개 항목 전체**를 번역했습니다. 메뉴·도움말·오류·확인창·통계·슬래시 명령 도움말을 포함합니다. 한국어 자동 감지, 언어 선택, 단어 단위 줄바꿈도 추가했습니다.
@@ -51,6 +63,7 @@ RedBird 안의 업데이트 버튼은 이 수정판을 갱신하지 않고 안�
 - Simple Extension이 옮겨 놓은 확장 설정도 표시(ko.6에서 추가): `src/ext/movedBlocks.ts`, `src/ext/movedBlocks.css`, `src/ext/blocks.ts`
 - 채팅 이동 버튼 진하기 설정(ko.7에서 추가): `src/ui/jumpOpacity.ts`, `src/shell/Shell.tsx`, `src/shell/shell.css`
 - 상단바 자동 숨기기(ko.8에서 추가, 기본 꺼짐): `src/shell/navAuto.ts`, `src/core/navStep.ts`, `src/shell/older.ts`, `src/shell/shell.css`
+- 토글 구성(ko.9에서 추가): `src/core/toggleSets.ts`, `src/preset/toggleSets.ts`, `src/preset/ToggleSetRow.tsx`, `src/preset/preset.css`
 - 한국어 사전: `src/i18n/ko.json`
 - 한국어 감지·선택: `src/i18n/i18n.ts`, `src/index.tsx`
 - 한국어 줄바꿈 등 CSS: `src/i18n/korean.css`

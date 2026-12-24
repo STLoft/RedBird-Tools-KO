@@ -45,6 +45,18 @@ button.rbt-ps-params:hover { background: var(--g2h); }
 button.rbt-ps-params:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 button.rbt-ps-params > b { font-weight: 600; white-space: nowrap; }
 button.rbt-ps-params > i { margin-left: auto; color: var(--t3); font-size: 11px; }
+/* 开关组合：和参数设置那一行同样的底板 */
+.rbt-ps-sets { display: flex; flex-direction: column; gap: 4px; padding: 8px 14px; border-radius: var(--rbd-r-m); background: var(--g2); }
+.rbt-ps-sets > small { font-size: 12px; line-height: 1.45; }
+.rbt-ps-setrow { display: flex; align-items: center; gap: 8px 12px; }
+.rbt-ps-setrow > b { flex: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.rbt-ps-setrow > .rbt-pick { flex: 0 1 320px; min-width: 0; }
+.rbt-pick.rbt-ps-setpick .rbt-menu { left: 0; right: auto; width: max(100%, 320px); }
+.rbt-ps-setbtns { display: flex; gap: 8px; margin-left: auto; }
+.rbt-ps-setbtns > .rbt-btn { white-space: nowrap; }
+.rbt-ps-cpm { display: flex; flex-direction: column; gap: 10px; }
+.rbt-ps-cpm > p { margin: 0; font-size: 13px; line-height: 1.55; }
+.rbt-ps-cpm > .rbt-btn { justify-content: center; }
 .rbt-ps-facts { display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--t3); }
 .rbt-ps-facts em { font-style: normal; color: var(--t1); font-variant-numeric: tabular-nums; }
 
@@ -143,6 +155,10 @@ button.rbt-ps-textbtn > i { color: var(--t3); font-size: 11px; }
 /* 手机，和酒馆原版界面里窄窄的工具箱 */
 .rbt-ps.phone button.rbt-ps-params { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .rbt-ps.phone button.rbt-ps-params > .rbt-ps-facts { grid-row: 2; grid-column: 1 / -1; }
+.rbt-ps.phone .rbt-ps-setrow { flex-wrap: wrap; }
+.rbt-ps.phone .rbt-ps-setrow > .rbt-pick { flex: 1 1 0; }
+.rbt-ps.phone .rbt-ps-setbtns { flex: 1 1 100%; margin: 0; }
+.rbt-ps.phone .rbt-ps-setbtns > .rbt-btn { flex: 1 1 0; justify-content: center; min-height: 36px; }
 .rbt-ps.phone .rbt-ps-tabs { align-self: stretch; }
 .rbt-ps.phone .rbt-ps-tabs > button { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 6px; }
 .rbt-ps.phone .rbt-ps-row { grid-template-columns: 14px 40px minmax(0, 1fr) auto 36px; min-height: 44px; }

@@ -12,6 +12,7 @@ import { openDrawers, setPresetFieldOpener } from '../shell/drawers';
 import { compact, shellOn } from '../shell/Shell';
 import { bump, gate, installPresetBridge, isChatApi, pm, psTick, ready, setGate, tokens } from './bridge';
 import { psMode } from './mode';
+import { installToggleSets } from './toggleSets';
 import { PresetPage } from './Panel';
 import { currentPresetName } from '../tools/cards/cards';
 import { paramsOpen } from './Params';
@@ -58,6 +59,7 @@ export function installPresetPanel(): void {
   root.className = 'rbt-scope';
   p.append(root);
   installPresetBridge();
+  installToggleSets();
   render(h(Root, {}), root);
   setGate(redNow);
   let was = psMode.peek();
