@@ -10,6 +10,7 @@ import { t } from '../i18n/i18n';
 import { matchSearch } from '../core/text';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { FS_MAX, FS_MIN, FS_STEP, fsNow, saveFs } from '../ui/fontSize';
+import { JUMP_MAX, JUMP_MIN, JUMP_STEP, jumpNow, saveJump } from '../ui/jumpOpacity';
 import { Menu } from '../ui/Menu';
 import { askUpdate, installedVersion, newVersion } from '../tools/update';
 import { ctx, currentCharacter, saveSettings, settings, confirmText } from '../st/st';
@@ -424,6 +425,25 @@ function FontSizeRow() {
   );
 }
 
+/** ⋯ 里的「翻楼按钮浓淡」（韩文版新增），样子和字号那一行一样 */
+function JumpOpacityRow() {
+  const now = jumpNow.value;
+  const btn = (icon: string, label: string, v: number, off: boolean, cls = '') => (
+    <button type="button" class={cls} title={label} aria-label={label} disabled={off} onClick={() => saveJump(v)}><i class={`fa-solid ${icon}`} /></button>
+  );
+  return (
+    <div class="rbt-fs-row" role="group" aria-label={t('翻楼按钮浓淡')}>
+      <span>{t('翻楼按钮浓淡')}</span>
+      <span class="rbt-fs">
+        {btn('fa-rotate-left', t('恢复到 100%'), 100, now === 100, now === 100 ? 'reset off' : 'reset')}
+        {btn('fa-minus', t('淡一点'), now - JUMP_STEP, now <= JUMP_MIN)}
+        <output aria-live="polite">{now}%</output>
+        {btn('fa-plus', t('浓一点'), now + JUMP_STEP, now >= JUMP_MAX)}
+      </span>
+    </div>
+  );
+}
+
 /** 左栏底部的 ⋯：字号，酒馆的文档、GitHub、Discord 和版本号。 */
 function FootMore({ version }: { version: string }) {
   const [open, setOpen] = useState(false);
@@ -448,6 +468,7 @@ function FootMore({ version }: { version: string }) {
       {open && (
         <Menu title="SillyTavern" cls="rbt-foot-menu" menuRef={menuRef} onClose={() => setOpen(false)}>
           <FontSizeRow />
+          <JumpOpacityRow />
           {link('https://docs.sillytavern.app/', 'fa-solid fa-circle-question', t('酒馆文档'))}
           {link('https://github.com/SillyTavern/SillyTavern', 'fa-brands fa-github', 'GitHub')}
           {link('https://discord.gg/sillytavern', 'fa-brands fa-discord', 'Discord')}

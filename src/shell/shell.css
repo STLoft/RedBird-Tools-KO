@@ -1743,6 +1743,15 @@ body.rbt-shell .rbt-to-latest.on { opacity: 1; visibility: visible; pointer-even
 .rbt-to-latest svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .rbt-to-latest button:is(:hover, :focus-visible) { opacity: 1; }
 .rbt-to-latest-more { position: absolute; bottom: 100%; left: 0; opacity: 0; visibility: hidden; transition: opacity 0.12s ease; }
+/* 浓淡（jumpOpacity.ts，韩文版新增）：图标淡得比底色少，还认得出；鼠标移上去、键盘选中时恢复。没调过时和原来一样 */
+.rbt-to-latest::before { opacity: var(--rbt-jump, 1); }
+.rbt-to-latest button { opacity: calc(0.4 + 0.5 * var(--rbt-jump, 1)); }
+.rbt-to-latest:has(:focus-visible)::before { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .rbt-to-latest:hover::before { opacity: 1; }
+  .rbt-to-latest:hover button { opacity: 0.9; }
+}
+.rbt-to-latest.rbt-to-latest button:is(:hover, :focus-visible) { opacity: 1; }
 /* 有鼠标就展开，窗口缩窄了也一样；键盘 Tab 到按钮上也展开 */
 @media (hover: hover) and (pointer: fine) {
   .rbt-to-latest.on:is(:hover, :has(:focus-visible)) .rbt-to-latest-more { opacity: 1; visibility: visible; }

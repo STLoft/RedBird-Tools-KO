@@ -1310,6 +1310,8 @@ label.rbt-imp-top { cursor: pointer; }
 #rbt_settings .rbt-set-select { flex: none; width: auto; min-width: 0; min-height: 36px; margin: 0; }
 /* 红鸟界面字号：[↺] [−] 100% [+]。按钮大小固定，调的时候不会跑 */
 .rbt-fs-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--rbd-hairline, rgba(255, 255, 255, 0.07)); color: var(--rbd-text1, inherit); font-size: 13px; white-space: nowrap; }
+/* 后面还有一行时，中间不画线 */
+.rbt-fs-row:has(+ .rbt-fs-row) { margin-bottom: 0; border-bottom: 0; }
 /* 电脑：菜单在左栏里，一行放不下，分两行 */
 .rbt-foot-menu .rbt-fs-row { flex-direction: column; align-items: stretch; gap: 6px; }
 .rbt-foot-menu .rbt-fs { justify-content: space-between; }

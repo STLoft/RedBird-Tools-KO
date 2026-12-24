@@ -2189,5 +2189,8 @@
   "恢复到 100%": "Back to 100%",
   "缩小字号": "Smaller text",
   "放大字号": "Larger text",
-  "更多：字号、酒馆的文档、GitHub、Discord": "More: text size, SillyTavern docs, GitHub, Discord"
+  "更多：字号、酒馆的文档、GitHub、Discord": "More: text size, SillyTavern docs, GitHub, Discord",
+  "翻楼按钮浓淡": "Jump button opacity",
+  "淡一点": "Fainter",
+  "浓一点": "More solid"
 }

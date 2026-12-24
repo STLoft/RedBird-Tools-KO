@@ -64,6 +64,7 @@ import { installUsage } from './tools/flow/usage';
 import { installKeep } from './tools/flow/keep';
 import { installVarsWatch } from './tools/vars/vars';
 import { Panel, openPanel, panelOpen } from './ui/Panel';
+import { applyJump } from './ui/jumpOpacity';
 import { closeSheet, configureViews, GLOBAL_TAB_LABELS, GLOBAL_TABS, openGlobal, openView, resolveView, sheetOpen, shellActive, VIEW_LABELS, type GlobalTab, type ViewId } from './ui/views';
 
 const VIEW_IDS = Object.keys(VIEW_LABELS) as ViewId[];
@@ -90,6 +91,7 @@ function addMenuButton(): void {
 }
 
 applyFs();
+applyJump();
 
 /** The one place for the toolbox's switches. */
 function addSettingsDrawer(): void {
