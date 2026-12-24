@@ -1,0 +1,11 @@
+/* 借来的块是从 Simple Extension 的列表里拿的（见 movedBlocks.ts）：它加的标题条不显示 */
+.rbt-ext-host > [data-se-native-key] { display: block !important; width: 100% !important; margin: 0 !important; }
+.rbt-ext-host > [data-se-native-key] :is(.se-fixed-extension-header, .se-native-movebar) { display: none !important; }
+/* 装得晚、它还没搬走的块留在原来的容器里，而那两个容器被它藏了起来 */
+.rbt-ext-host > .se-native-source:is(#extensions_settings, #extensions_settings2) { display: block !important; }
+.rbt-ext-host #qr--settings .menu_button { white-space: nowrap; }
+
+/* 它显示过以后会把「扩展」面板的 left 改成 0（行内 !important），三栏界面的居中就偏了半个窗口：横向改由它的 margin 居中 */
+@media (min-width: 1001px) {
+  body.rbt-shell #top-settings-holder #rm_extensions_block[data-se-theme][style*="left: 0px !important"] { transform: translateY(-50%) !important; }
+}

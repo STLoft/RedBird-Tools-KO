@@ -5,6 +5,7 @@
  */
 import { loaded, ctx } from '../st/st';
 import { loose } from '../tools/cards/cards';
+import { dress, MOVED, undress } from './movedBlocks';
 
 export interface ExtItem { /** third-party/… 或酒馆自带的名字；认不出的设置块是 block:… */ key: string; /** 自己装的：文件夹名 */ id: string; name: string; own: boolean; version: string; enabled: boolean; blocks: HTMLElement[] }
 
@@ -28,7 +29,7 @@ const header = (el: Element): string => {
 export function extensionItems(): ExtItem[] {
   const names: string[] = loaded.extensions?.extensionNames ?? [];
   const disabled: string[] = ctx().extensionSettings?.disabledExtensions ?? [];
-  const free = new Set(HOMES.flatMap((id) => [...(document.getElementById(id)?.children ?? [])] as HTMLElement[]).filter((el) => el.childElementCount > 0));
+  const free = new Set([...HOMES.flatMap((id) => [...(document.getElementById(id)?.children ?? [])] as HTMLElement[]), ...document.querySelectorAll<HTMLElement>(MOVED)].filter((el) => el.childElementCount > 0));
   const items: ExtItem[] = names.map((key) => {
     const own = key.startsWith('third-party/');
     const id = own ? key.slice(12) : '';
@@ -79,10 +80,20 @@ function put(el: HTMLElement, parent: Node, before: Node | null): void {
   parent.insertBefore(el, before);
 }
 
-export function borrow(host: HTMLElement): void {
-  for (const id of HOMES) {
-    const el = document.getElementById(id);
+/** 被别的扩展挪到自己界面里的块（见 movedBlocks.ts）：不在两个容器里，一块一块单独借 */
+const isMoved = (el: HTMLElement): boolean => el.matches(MOVED) && !HOMES.some((id) => el.parentElement?.id === id);
+const inHost = (el: HTMLElement): boolean => !!el.parentElement?.classList.contains('rbt-ext-host');
+
+export function borrow(host: HTMLElement, blocks: HTMLElement[]): void {
+  const moved = blocks.filter(isMoved);
+  const boxes = moved.length === blocks.length ? [] : HOMES.map((id) => document.getElementById(id));
+  for (const el of [...boxes, ...moved]) {
     if (!el || el.parentElement === host) continue;
+    if (moved.includes(el)) {
+      // 那边随时会重新排列：不是从另一处借来的，就重新记位置
+      if (!inHost(el)) { homes.get(el)?.remove(); homes.delete(el); }
+      undress(el);
+    }
     if (!homes.has(el)) { const mark = document.createComment('rbt'); el.before(mark); homes.set(el, mark); }
     put(el, host, null);
   }
@@ -90,8 +101,10 @@ export function borrow(host: HTMLElement): void {
 /** 放回原处。已经被另一处借走的不动 */
 export function giveBack(host: HTMLElement): void {
   for (const [el, mark] of homes) {
-    if (el.parentElement !== host || !mark.parentNode) continue;
-    put(el, mark.parentNode, mark);
+    const single = el.matches(MOVED);
+    if (el.parentElement === host && mark.parentNode) put(el, mark.parentNode, mark);
+    else if (!single || inHost(el)) continue;
+    if (single) { dress(el); mark.remove(); homes.delete(el); }
   }
   markShown([]);
 }

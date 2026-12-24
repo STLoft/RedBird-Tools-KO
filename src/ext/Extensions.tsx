@@ -229,6 +229,6 @@ function Settings({ blocks }: { blocks: HTMLElement[] }) {
     if (st) mo.observe(st, { attributes: true, attributeFilter: ['class'] });
     return () => { mo.disconnect(); giveBack(host); };
   }, []);
-  useLayoutEffect(() => { if (away) giveBack(ref.current!); else { borrow(ref.current!); markShown(blocks); } });
+  useLayoutEffect(() => { if (away) giveBack(ref.current!); else { borrow(ref.current!, blocks); markShown(blocks); } });
   return <><div class="rbt-ext-host" ref={ref} hidden={away} />{away && <div class="rbt-side-none">{t('它的设置正显示在酒馆的「扩展」面板里。关掉那个面板，这里就会显示。')}</div>}</>;
 }
