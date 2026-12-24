@@ -1308,6 +1308,23 @@ label.rbt-imp-top { cursor: pointer; }
 #rbt_settings .rbt-set-ico.accent { background: var(--rbd-accent, #0a84ff); color: #fff; }
 #rbt_settings .rbt-set-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 #rbt_settings .rbt-set-select { flex: none; width: auto; min-width: 0; min-height: 36px; margin: 0; }
+/* 红鸟界面字号：[↺] [−] 100% [+]。按钮大小固定，调的时候不会跑 */
+.rbt-fs-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--rbd-hairline, rgba(255, 255, 255, 0.07)); color: var(--rbd-text1, inherit); font-size: 13px; white-space: nowrap; }
+/* 电脑：菜单在左栏里，一行放不下，分两行 */
+.rbt-foot-menu .rbt-fs-row { flex-direction: column; align-items: stretch; gap: 6px; }
+.rbt-foot-menu .rbt-fs { justify-content: space-between; }
+.rbt-asheet-items .rbt-fs-row { padding: 10px 12px 10px 16px; margin: 0; font-size: 16px; }
+.rbt-fs.rbt-fs { flex: none; display: flex; align-items: center; gap: 4px; }
+.rbt-fs.rbt-fs button {
+  display: grid; place-items: center; width: 34px; height: 34px; margin: 0; padding: 0; border: 0; border-radius: 9px;
+  background: color-mix(in srgb, var(--rbd-text1) 10%, transparent); color: var(--rbd-text1, inherit); font-size: 0.8125rem; cursor: pointer;
+}
+.rbt-fs.rbt-fs button:hover:not(:disabled) { background: color-mix(in srgb, var(--rbd-text1) 18%, transparent); }
+.rbt-fs.rbt-fs button:focus-visible { outline: 2px solid var(--rbd-accent, #0a84ff); outline-offset: 2px; }
+.rbt-fs.rbt-fs button:disabled { opacity: 0.35; cursor: default; }
+.rbt-fs.rbt-fs button.reset { background: none; }
+.rbt-fs.rbt-fs button.off { visibility: hidden; }
+.rbt-fs.rbt-fs output { width: 48px; text-align: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--rbd-text1, inherit); }
 #rbt_settings .rbt-set-text > span { font-size: 14px; color: var(--rbd-text1, inherit); }
 #rbt_settings .rbt-set-text > small { font-size: 12px; color: var(--rbd-text3, color-mix(in srgb, var(--rbd-text1) 45%, transparent)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 英文比中文长，说明字一行放不下：英文时可以折行，不截断 */

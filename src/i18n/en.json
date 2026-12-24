@@ -2181,5 +2181,11 @@
   "每行张数": "Characters per row",
   "自动@@每行": "Auto",
   "{n} 张@@每行": "{n}",
-  "一行最多放几张卡片，放不下时会少一些。电脑和手机分开记": "Most characters to show per row. Fewer are shown when they do not fit. Desktop and phone are remembered separately"
+  "一行最多放几张卡片，放不下时会少一些。电脑和手机分开记": "Most characters to show per row. Fewer are shown when they do not fit. Desktop and phone are remembered separately",
+  "红鸟界面字号": "RedBird text size",
+  "聊天正文不变，跟着酒馆的字体大小。只记在这台设备上": "Chat messages keep SillyTavern's font size. Remembered on this device only",
+  "恢复到 100%": "Back to 100%",
+  "缩小字号": "Smaller text",
+  "放大字号": "Larger text",
+  "更多：字号、酒馆的文档、GitHub、Discord": "More: text size, SillyTavern docs, GitHub, Discord"
 }

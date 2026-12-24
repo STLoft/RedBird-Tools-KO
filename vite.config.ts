@@ -1,5 +1,7 @@
 import { transformWithEsbuild } from 'vite';
 import { defineConfig } from 'vitest/config';
+// @ts-ignore 构建脚本，没有类型
+import fontScale from './scripts/font-scale.mjs';
 
 // Builds a single ES module (dist/index.js + dist/style.css) that SillyTavern loads via manifest.json.
 // SillyTavern's own modules (/scripts/...) are imported at runtime and must never be bundled.
@@ -13,6 +15,7 @@ export default defineConfig({
       handler: (code, chunk) => transformWithEsbuild(code, chunk.fileName, { minify: true, format: 'esm', target: 'es2022', sourcemap: true, legalComments: 'none' }),
     },
   }],
+  css: { postcss: { plugins: [fontScale()] } },
   esbuild: {
     jsx: 'automatic',
     jsxImportSource: 'preact',

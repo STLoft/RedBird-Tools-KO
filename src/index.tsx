@@ -20,6 +20,7 @@ import './ui/side.css';
 import './preset/preset.css';
 import './i18n/korean.css';
 import { LOOK_COPY } from './ui/copy';
+import { applyFs, bindFontSize } from './ui/fontSize';
 import { installLongTaskLog, installStartupLog, mark, slow, withTimeout, READY } from './st/perf';
 import { watchPanelSpot } from './tools/report';
 import { applyLook, lookOn, setLook, useBuiltInLook, watchStThemeSwitch, watchSurface } from './look/look';
@@ -85,6 +86,8 @@ function addMenuButton(): void {
   menu.append(item, shell);
 }
 
+applyFs();
+
 /** The one place for the toolbox's switches. */
 function addSettingsDrawer(): void {
   const host = document.getElementById('extensions_settings2') ?? document.getElementById('extensions_settings');
@@ -126,6 +129,15 @@ function addSettingsDrawer(): void {
           ${row('rbt_shell_switch', t('三栏界面'), t('左栏入口、中间聊天、右边工具箱；左栏底部可以切回原版'))}
           ${row('rbt_look_switch', LOOK_COPY.lookLabel, LOOK_COPY.lookDesc)}
           ${row('rbt_mes_layout', LOOK_COPY.mesLayoutLabel, LOOK_COPY.mesLayoutDesc)}
+          <div class="rbt-set-item" id="rbt_fs_row">
+            <span class="rbt-set-text"><span>${t('红鸟界面字号')}</span><small class="rbt-set-wrap">${t('聊天正文不变，跟着酒馆的字体大小。只记在这台设备上')}</small></span>
+            <span class="rbt-fs" role="group" aria-label="${t('红鸟界面字号')}">
+              <button type="button" class="reset" data-fs="reset" title="${t('恢复到 100%')}" aria-label="${t('恢复到 100%')}"><i class="fa-solid fa-rotate-left"></i></button>
+              <button type="button" data-fs="minus" title="${t('缩小字号')}" aria-label="${t('缩小字号')}"><i class="fa-solid fa-minus"></i></button>
+              <output aria-live="polite"></output>
+              <button type="button" data-fs="plus" title="${t('放大字号')}" aria-label="${t('放大字号')}"><i class="fa-solid fa-plus"></i></button>
+            </span>
+          </div>
           <div class="rbt-set-item">
             <span class="rbt-set-text"><span>${t('语言')}</span><small>${t('换了以后页面会刷新')}</small></span>
             <select class="text_pole rbt-set-select" id="rbt_lang">
@@ -187,6 +199,7 @@ function addSettingsDrawer(): void {
   mesLayoutOn.subscribe((v) => { mesCb.checked = v; });
   shellOn.subscribe((v) => { mesCb.closest('label')?.toggleAttribute('hidden', !v); });
   // 语言：存在这台设备上（和酒馆自己的语言设置一样），换了就刷新，和酒馆换语言一样
+  bindFontSize(wrap);
   const langSel = wrap.querySelector<HTMLSelectElement>('#rbt_lang')!;
   langSel.value = langChoice();
   langSel.addEventListener('change', () => { setLangChoice(langSel.value as LangChoice); location.reload(); });

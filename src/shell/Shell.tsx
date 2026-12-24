@@ -9,6 +9,7 @@ import { effect, signal } from '@preact/signals';
 import { t } from '../i18n/i18n';
 import { matchSearch } from '../core/text';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { FS_MAX, FS_MIN, FS_STEP, fsNow, saveFs } from '../ui/fontSize';
 import { Menu } from '../ui/Menu';
 import { askUpdate, installedVersion, newVersion } from '../tools/update';
 import { ctx, currentCharacter, saveSettings, settings, confirmText } from '../st/st';
@@ -404,7 +405,26 @@ export async function leaveShell(): Promise<void> {
 
 /** 手机上：当前这张卡的入口（电脑上它们在导航条里）。 */
 
-/** 左栏底部的 ⋯：酒馆的文档、GitHub、Discord 和版本号。 */
+/** ⋯ 里的字号（韩文版新增）：点了马上生效，菜单不关。扩展设置里也有一样的，别的扩展把设置挪走时在这里也调得到。 */
+function FontSizeRow() {
+  const now = fsNow.value;
+  const btn = (icon: string, label: string, v: number, off: boolean, cls = '') => (
+    <button type="button" class={cls} title={label} aria-label={label} disabled={off} onClick={() => { saveFs(v); }}><i class={`fa-solid ${icon}`} /></button>
+  );
+  return (
+    <div class="rbt-fs-row" role="group" aria-label={t('红鸟界面字号')}>
+      <span>{t('红鸟界面字号')}</span>
+      <span class="rbt-fs">
+        {btn('fa-rotate-left', t('恢复到 100%'), 100, now === 100, now === 100 ? 'reset off' : 'reset')}
+        {btn('fa-minus', t('缩小字号'), now - FS_STEP, now <= FS_MIN)}
+        <output aria-live="polite">{now}%</output>
+        {btn('fa-plus', t('放大字号'), now + FS_STEP, now >= FS_MAX)}
+      </span>
+    </div>
+  );
+}
+
+/** 左栏底部的 ⋯：字号，酒馆的文档、GitHub、Discord 和版本号。 */
 function FootMore({ version }: { version: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -422,11 +442,12 @@ function FootMore({ version }: { version: string }) {
   );
   return (
     <div class="rbt-foot-more" ref={ref}>
-      <button type="button" class={'rbt-foot-btn' + (open ? ' active' : '')} title={t('更多：酒馆的文档、GitHub、Discord')} aria-label={t('更多')} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button type="button" class={'rbt-foot-btn' + (open ? ' active' : '')} title={t('更多：字号、酒馆的文档、GitHub、Discord')} aria-label={t('更多')} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
         <i class="fa-solid fa-ellipsis fa-fw" />
       </button>
       {open && (
         <Menu title="SillyTavern" cls="rbt-foot-menu" menuRef={menuRef} onClose={() => setOpen(false)}>
+          <FontSizeRow />
           {link('https://docs.sillytavern.app/', 'fa-solid fa-circle-question', t('酒馆文档'))}
           {link('https://github.com/SillyTavern/SillyTavern', 'fa-brands fa-github', 'GitHub')}
           {link('https://discord.gg/sillytavern', 'fa-brands fa-discord', 'Discord')}
