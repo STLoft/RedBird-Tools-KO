@@ -4,7 +4,7 @@
 
 - 원본: [RebBirdTD/SillyTavern-RedBird-Tools](https://github.com/RebBirdTD/SillyTavern-RedBird-Tools) (제작자 **RedBird**)
 - 한국어 번역·수정: **STLoft**, 2026-12-24
-- 수정판 버전: **0.6.94-ko.10** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
+- 수정판 버전: **0.6.94-ko.11** (원본 커밋 `97b3938c3056a322806cf67aef7f56d1b12c57f3` 기준)
 - 원본 전체 안내: [중국어](README.upstream.zh.md) / [영어](README.en.md)
 
 ## 설치
@@ -40,6 +40,8 @@
 - 사용 중이 아닌 프리셋에서는 구성 목록을 보고 이름 변경·삭제·가져오기만 할 수 있습니다.
 - **Custom Preset Manager에서 가져오기**: 그 확장의 토글 프리셋을 복사합니다. 원본은 바뀌지 않으며, 가져온 뒤에는 그 확장을 꺼도 됩니다. 채팅별 연결 프리셋은 가져오지 않습니다.
 - 저장 위치: `data/사용자명/user/files/redbird-toggle-sets.json`
+
+`전역 도구상자 → 프리셋`의 `전역 프리셋` 바로 아래에서도 같은 구성을 고르고 저장할 수 있습니다.
 
 ### 캐릭터별 토글 구성
 

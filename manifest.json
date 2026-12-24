@@ -7,15 +7,15 @@
   "css": "dist/style.css",
   "generate_interceptor": "rbtThinkInterceptor",
   "author": "RedBird · Korean localization: STLoft",
-  "version": "0.6.94-ko.10",
+  "version": "0.6.94-ko.11",
   "auto_update": false,
   "homePage": "https://github.com/STLoft/RedBird-Tools-KO",
   "rbt_whats_new": "世界书、预设、人设的「原版界面」更接近酒馆自己的样子：世界书去掉了顶上的「这个聊天用到」；预设里编辑单条提示词时，「保存」放回最下面。想看这个聊天用了哪些世界书：在世界书面板换到红鸟版界面，点「切换」，再选「这个聊天」。",
   "rbt_whats_new_en": "The Classic UI of the Lorebook, Preset and Persona panels is now closer to SillyTavern's own. The \"This chat uses\" list at the top of Lorebook is gone, and Save is back at the bottom when you edit a prompt. To see which lorebooks a chat uses, open Lorebook in the RedBird UI, click Switch, then This chat.",
   "rbt_korean_patch": {
-    "version": "1.7.0",
+    "version": "1.8.0",
     "upstream_version": "0.6.94",
     "upstream_commit": "97b3938c3056a322806cf67aef7f56d1b12c57f3"
   },
-  "rbt_whats_new_ko": "전역 도구상자의 캐릭터 표에서 캐릭터별 ‘토글 구성’을 정할 수 있습니다. 그 캐릭터와 대화할 때 자동으로 적용하고, 나가면 이전 상태로 되돌립니다. 프리셋 상세 화면에도 ‘토글 구성’이 생겼습니다. 프롬프트의 켜짐·꺼짐 조합을 프리셋별로 저장하고 골라서 적용합니다. Custom Preset Manager에 저장한 구성도 가져올 수 있습니다. 휴대폰에서 빠른 답장 세트의 버튼이 잘리던 문제도 고쳤습니다."
+  "rbt_whats_new_ko": "전역 도구상자의 캐릭터 표에서 캐릭터별 ‘토글 구성’을 정할 수 있습니다. 그 캐릭터와 대화할 때 자동으로 적용하고, 나가면 이전 상태로 되돌립니다. 프리셋 탭의 전역 프리셋 아래와 프리셋 상세 화면에도 ‘토글 구성’이 생겼습니다. 프롬프트의 켜짐·꺼짐 조합을 프리셋별로 저장하고 골라서 적용합니다. Custom Preset Manager에 저장한 구성도 가져올 수 있습니다. 휴대폰에서 빠른 답장 세트의 버튼이 잘리던 문제도 고쳤습니다."
 }

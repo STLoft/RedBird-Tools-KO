@@ -12,7 +12,7 @@ import { nameTaken, setsOf, type CpmPresets, type ToggleSet } from '../core/togg
 import { psTick } from './bridge';
 import { activeSet, applySet, copyCpm, createSet, deleteSet, findCpm, loadToggleSets, overwriteSet, renameSet, toggleBusy, toggleStore } from './toggleSets';
 
-export function ToggleSetRow({ name, live }: { name: string; /** 正在用 */ live: boolean }) {
+export function ToggleSetRow({ name, live, compact }: { name: string; /** 正在用 */ live: boolean; /** 放在全局工具箱的「全局预设」卡片里：不要底板，上下排 */ compact?: boolean }) {
   void psTick.value;
   const [open, setOpen] = useState(false);
   const [cpm, setCpm] = useState<{ data: CpmPresets; presets: string[]; orphans: number } | null>(null);
@@ -55,7 +55,7 @@ export function ToggleSetRow({ name, live }: { name: string; /** 正在用 */ li
   };
 
   return (
-    <div class="rbt-ps-sets">
+    <div class={`rbt-ps-sets ${compact ? 'compact' : ''}`}>
       <div class="rbt-ps-setrow">
         <b>{t('开关组合')}</b>
         <Popup title={t('开关组合')} placeholder={t('搜索组合')} open={open} onClose={close} cls="rbt-ps-setpick"
@@ -86,7 +86,7 @@ export function ToggleSetRow({ name, live }: { name: string; /** 正在用 */ li
           <button type="button" class="rbt-btn rbt-btn-small" disabled={busy || !store} onClick={() => { void create(); }}>{t('存成新组合')}</button>
         </span>}
       </div>
-      <small class="rbt-muted">{live ? t('组合只记每条提示词开没开，存在红鸟里。要写进预设文件，点上面的「保存」。') : t('组合只记每条提示词开没开，存在红鸟里。')}</small>
+      <small class="rbt-muted">{live && compact ? t('组合只记每条提示词开没开，存在红鸟里。要写进预设文件，点下面的「提示词」再保存。') : live ? t('组合只记每条提示词开没开，存在红鸟里。要写进预设文件，点上面的「保存」。') : t('组合只记每条提示词开没开，存在红鸟里。')}</small>
       {cpm && <CpmSheet name={name} found={cpm} onClose={() => setCpm(null)} />}
     </div>
   );

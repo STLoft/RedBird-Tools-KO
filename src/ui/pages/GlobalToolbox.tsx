@@ -30,6 +30,7 @@ import { stayMark, takeReturned, currentDetail, detailStack, GLOBAL_TAB_ICONS, G
 import { isChatApi, psTick } from '../../preset/bridge';
 import { setCardPreset } from '../../preset/leave';
 import { PresetPage, presetPromptCount } from '../../preset/Panel';
+import { ToggleSetRow } from '../../preset/ToggleSetRow';
 import { presetRegexList } from '../../ext/RegexPanel';
 import { rxTick } from '../../ext/regex';
 import { ExtensionsPanel } from '../../ext/Extensions';
@@ -450,6 +451,7 @@ function PresetsPage() {
           <div class="rbt-page-group">
             <Section title={t('全局预设')} hint={t('没设专用预设的卡都用它')}>
               <PresetPicker />
+              {isChatApi() && names.includes(global) && <ToggleSetRow name={global} live={global === cur} compact />}
               <PresetParts name={global} back={back} />
             </Section>
           </div>

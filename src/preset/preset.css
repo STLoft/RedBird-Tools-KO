@@ -54,6 +54,12 @@ button.rbt-ps-params > i { margin-left: auto; color: var(--t3); font-size: 11px;
 .rbt-pick.rbt-ps-setpick .rbt-menu { left: 0; right: auto; width: max(100%, 320px); }
 .rbt-ps-setbtns { display: flex; gap: 8px; margin-left: auto; }
 .rbt-ps-setbtns > .rbt-btn { white-space: nowrap; }
+/* 「全局预设」卡片里：和上面的预设选择框对齐 */
+.rbt-ps-sets.compact { gap: 6px; margin-top: 12px; padding: 0; background: none; }
+.rbt-ps-sets.compact > .rbt-ps-setrow { flex-wrap: wrap; gap: 8px; }
+.rbt-ps-sets.compact > .rbt-ps-setrow > :is(b, .rbt-pick) { flex: 1 1 100%; }
+.rbt-ps-sets.compact .rbt-ps-setbtns { flex: 1 1 100%; margin: 0; }
+.rbt-ps-sets.compact .rbt-ps-setbtns > .rbt-btn { flex: 1 1 0; justify-content: center; min-height: 36px; }
 .rbt-ps-cpm { display: flex; flex-direction: column; gap: 10px; }
 .rbt-ps-cpm > p { margin: 0; font-size: 13px; line-height: 1.55; }
 .rbt-ps-cpm > .rbt-btn { justify-content: center; }
