@@ -30,10 +30,10 @@ import { stayMark, takeReturned, currentDetail, detailStack, GLOBAL_TAB_ICONS, G
 import { isChatApi, psTick } from '../../preset/bridge';
 import { setCardPreset } from '../../preset/leave';
 import { PresetPage, presetPromptCount } from '../../preset/Panel';
-import { presetRegexList } from '../../ext/Regex';
+import { presetRegexList } from '../../ext/RegexPanel';
 import { rxTick } from '../../ext/regex';
 import { ExtensionsPanel } from '../../ext/Extensions';
-import { RegexPanel } from '../../ext/Regex';
+import { RegexPanel } from '../../ext/RegexPanel';
 import { SideBar, SideFilter, SideGroup, SideRow, SideRows } from '../SidePanel';
 import { importOpen, openImport } from '../ImportDialog';
 import { CardPage } from './CardPage';

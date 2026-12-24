@@ -1,0 +1,14 @@
+/* Korean built-in localization. Keep words together while allowing narrow panels to wrap. */
+html.rbt-ko :is(.rbt-panel, .rbt-sheet, .rbt-left, .rbt-nav, #rbt_settings) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html.rbt-ko .rbt-gtool-row .rbt-gtool { flex: 1 1 auto; width: auto; }
+html.rbt-ko #rbt_settings .rbt-set-text > small { white-space: normal; }
+html.rbt-ko .rbt-globals { padding-inline: 8px; }
+html.rbt-ko .rbt-globals .rbt-gbtn { padding-inline: 2px; }
+html.rbt-ko .rbt-globals .rbt-gbtn span { font-size: 11px; }
+html.rbt-ko body.rbt-shell #create_button_label::after { content: '캐릭터 만들기'; }
+html.rbt-look.rbt-ko #range_block_openai::before { content: '컨텍스트와 응답 길이'; }
+html.rbt-look.rbt-ko #openai_settings > div:first-child::before { content: '고급 설정'; }
+html.rbt-look.rbt-ko #range_block_openai > hr + .range-block::before { content: '샘플링'; }

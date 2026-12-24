@@ -14,6 +14,10 @@ const REMOTE = 'https://raw.githubusercontent.com/RebBirdTD/SillyTavern-RedBird-
 const REPO = 'https://github.com/RebBirdTD/SillyTavern-RedBird-Tools';
 const DAY_KEY = 'rbt-update-checked';
 const SKIP_KEY = 'rbt-update-skip';
+// Unofficial Korean edition: updates come from its own fork, through SillyTavern. Never replace it
+// with upstream files through either the self-update button or bulk updates.
+const KOREAN_EDITION = true;
+const KOREAN_UPDATE_NOTICE = "This is an unofficial Korean edition. Update it from SillyTavern's Manage extensions window; upstream updates do not include this translation.";
 
 /** This extension's id as ST loaded it, e.g. 'third-party/SillyTavern-RedBird-Tools' (folder names differ between installs). */
 function installedId(): string | null {
@@ -83,6 +87,9 @@ async function runUpdateHook(id: string): Promise<void> {
  * `id` 是插件的文件夹名（不带 third-party/）。
  */
 export async function updateExtension(id: string): Promise<{ ok: true; upToDate: boolean } | { ok: false; why: string; /** 不允许更新（没权限、地址被拦）：重装也没用 */ denied?: boolean }> {
+  if (KOREAN_EDITION && id.replace(/^third-party\//, '') === installedId()?.replace(/^third-party\//, '')) {
+    return { ok: false, denied: true, why: t(KOREAN_UPDATE_NOTICE) };
+  }
   try {
     const res = await fetch('/api/extensions/update', {
       method: 'POST',
@@ -136,6 +143,7 @@ let updating = false;
 
 /** 一键更新工具箱自己。更新完问要不要刷新页面；失败时说清原因，并给出手动更新的入口。 */
 export async function updateNow(): Promise<void> {
+  if (KOREAN_EDITION) { toast('info', t(KOREAN_UPDATE_NOTICE), APP_NAME, { timeOut: 12000 }); return; }
   if (updating) return;
   const id = installedId();
   if (!id) { openManager(); return; }
@@ -230,6 +238,10 @@ export async function askUpdate(latest: Latest): Promise<void> {
 
 /** `force`: the 「检查更新」 button — always says something. Otherwise the startup check: the toast shows at most once a day. */
 export async function checkForUpdate(force = false): Promise<UpdateInfo | null> {
+  if (KOREAN_EDITION) {
+    if (force) toast('info', t(KOREAN_UPDATE_NOTICE), APP_NAME, { timeOut: 12000 });
+    return null;
+  }
   const current = installedVersion();
   if (!current) return null;
   const latest = await fetchLatest();
@@ -261,6 +273,7 @@ export async function checkForUpdate(force = false): Promise<UpdateInfo | null> 
 
 /** On startup, a few seconds after load so it doesn't compete with ST's own work. */
 export function installUpdateCheck(): void {
+  if (KOREAN_EDITION) return;
   // 等酒馆加载完再过一会儿才查，别和启动时的请求抢网速（手机流量下启动要几十秒）
   let done = false;
   const run = () => { if (done) return; done = true; void checkForUpdate(false); };

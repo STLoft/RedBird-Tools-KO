@@ -234,7 +234,7 @@ export function chatHasPersona(): boolean {
 // ------------------------------------------------------------ 删 ---
 
 /** 通知里列名字：最多写三个 */
-const nameList = (names: string[]): string => names.slice(0, 3).join(uiLang() === 'en' ? ', ' : '、') + (names.length > 3 ? ` +${names.length - 3}` : '');
+const nameList = (names: string[]): string => names.slice(0, 3).join(uiLang() !== 'zh' ? ', ' : '、') + (names.length > 3 ? ` +${names.length - 3}` : '');
 
 /** 问一下再删，一个或一批。删完可以在通知里一起撤销（头像图片先留在内存里）。返回真的删掉的那些。 */
 export async function deletePersonas(ids: string[], onUndo: () => void, onStart?: () => void): Promise<string[]> {
@@ -245,7 +245,7 @@ export async function deletePersonas(ids: string[], onUndo: () => void, onStart?
   const note = [
     many && ids.includes(def) ? t('包括全局人设「{name}」。', { name: personaName(def) }) : '',
     n ? (ids.includes(def) ? t('有 {n} 张卡专用要删的人设。', { n }) : many ? t('有 {n} 张卡专用这些人设，删除后这些卡改用全局人设。', { n }) : t('有 {n} 张卡专用这个人设，删除后这些卡改用全局人设。', { n })) : '',
-  ].filter(Boolean).join(uiLang() === 'en' ? ' ' : '');
+  ].filter(Boolean).join(uiLang() !== 'zh' ? ' ' : '');
   const title = many ? t('删除 {n} 个人设？', { n: ids.length }) : t('删除人设「{name}」？', { name: personaName(ids[0]) });
   if (!(await confirmText(title, t('头像、名字和描述都会删掉。{note}', { note }), t('删除')))) return [];
   onStart?.();

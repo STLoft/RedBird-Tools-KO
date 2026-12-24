@@ -41,7 +41,7 @@ export const USAGE_COPY = {
   liveWrite: t('正在写正文'),
   liveDone: t('写完了'),
   liveStopped: t('已停止'),
-  liveTokens: (n: number) => `${n.toLocaleString('zh-CN')} tokens`,
+  liveTokens: (n: number) => `${n.toLocaleString()} ${t('Token 数')}`,
   liveAbout: (m: string) => t('约 {m}', { m }),
   liveStalled: (d: string) => t('已经 {d}没收到新内容', { d }),
   /** 生成时写了多少字（字数是准的；tokens 要写完接口才给，生成时不估） */

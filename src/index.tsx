@@ -18,6 +18,7 @@ import './wi/wi.css';
 import './persona/persona.css';
 import './ui/side.css';
 import './preset/preset.css';
+import './i18n/korean.css';
 import { LOOK_COPY } from './ui/copy';
 import { installLongTaskLog, installStartupLog, mark, slow, withTimeout, READY } from './st/perf';
 import { watchPanelSpot } from './tools/report';
@@ -95,7 +96,7 @@ function addSettingsDrawer(): void {
   wrap.innerHTML = `
     <div class="inline-drawer">
       <div class="inline-drawer-toggle inline-drawer-header">
-        <b>${APP_NAME}</b>
+        <b>${t(APP_NAME)}</b>
         <div class="inline-drawer-icon fa-solid fa-circle-chevron-up up"></div>
       </div>
       <div class="inline-drawer-content rbt-set">
@@ -131,6 +132,7 @@ function addSettingsDrawer(): void {
               <option value="auto">${t('跟随酒馆')}</option>
               <option value="zh">中文</option>
               <option value="en">English</option>
+              <option value="ko">한국어</option>
             </select>
           </div>
         </div>
@@ -259,7 +261,7 @@ function addSlashCommand(): void {
         else panelOpen.value = !panelOpen.value;
         return '';
       },
-      helpString: t('打开/关闭{app}。参数：card（角色档案）/ flow（花费明细）/ vars（变量）/ table（角色配套总表）/ presets、worlds、regex、scripts、plugins、backup（全局工具箱的各标签）；/rbt shell 开关三栏界面。', { app: APP_NAME }),
+      helpString: t('打开/关闭{app}。参数：card（角色档案）/ flow（花费明细）/ vars（变量）/ table（角色配套总表）/ presets、worlds、regex、scripts、plugins、backup（全局工具箱的各标签）；/rbt shell 开关三栏界面。', { app: t(APP_NAME) }),
     }));
   } catch (e) {
     console.warn('[RedBird] slash command registration failed', e);

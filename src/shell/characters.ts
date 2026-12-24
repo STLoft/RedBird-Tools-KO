@@ -384,7 +384,7 @@ export async function deleteCharacters(items: CharItem[]): Promise<boolean> {
   const many = chars.length > 1;
   const worlds = ownWorlds(chars);
   // 中文书名之间不加分隔（「甲」「乙」），英文引号之间要加
-  const list = worlds.slice(0, 3).map((w) => t('「{name}」', { name: w })).join(uiLang() === 'en' ? ', ' : '');
+  const list = worlds.slice(0, 3).map((w) => t('「{name}」', { name: w })).join(uiLang() !== 'zh' ? ', ' : '');
   const worldLabel = worlds.length > 3
     ? (many ? t('同时删除它们的世界书{list} 等 {n} 本', { list, n: worlds.length }) : t('同时删除它的世界书{list} 等 {n} 本', { list, n: worlds.length }))
     : (many ? t('同时删除它们的世界书{list}', { list }) : t('同时删除它的世界书{list}', { list }));

@@ -9,8 +9,9 @@
  * 术语对照见 dev/i18n-glossary.md。
  */
 import en from './en.json';
+import ko from './ko.json';
 
-type Lang = 'zh' | 'en';
+type Lang = 'zh' | 'en' | 'ko';
 let lang: Lang | null = null;
 
 /** 工具箱设置里选的语言：auto = 跟随酒馆。存在这台设备上，和酒馆自己的语言一样。 */
@@ -20,7 +21,7 @@ const LANG_KEY = 'rbt_lang';
 export function langChoice(): LangChoice {
   try {
     const v = globalThis.localStorage?.getItem(LANG_KEY);
-    return v === 'zh' || v === 'en' ? v : 'auto';
+    return v === 'zh' || v === 'en' || v === 'ko' ? v : 'auto';
   } catch {
     return 'auto';
   }
@@ -40,7 +41,7 @@ function detect(): Lang {
     const st = (globalThis as { SillyTavern?: { getContext: () => { getCurrentLocale?: () => string } } }).SillyTavern;
     // 不在酒馆里（测试）就用中文
     const locale = String(st?.getContext().getCurrentLocale?.() ?? 'zh').toLowerCase();
-    return locale.startsWith('zh') ? 'zh' : 'en';
+    return locale.startsWith('ko') ? 'ko' : locale.startsWith('zh') ? 'zh' : 'en';
   } catch {
     return 'zh';
   }
@@ -51,17 +52,20 @@ export function uiLang(): Lang {
   if (!lang) {
     lang = detect();
     globalThis.document?.documentElement.classList.toggle('rbt-en', lang === 'en');
+    globalThis.document?.documentElement.classList.toggle('rbt-ko', lang === 'ko');
   }
   return lang;
 }
 
 const EN = en as Record<string, string>;
+const KO = ko as Record<string, string>;
 
 /** 把中文原句换成当前语言；`vars` 里的值替换句子里的 {名字}。 */
 export function t(zh: string, vars?: Record<string, string | number>): string {
   const at = zh.indexOf('@@');
   const plain = at < 0 ? zh : zh.slice(0, at);
-  const s = uiLang() === 'en' ? EN[zh] || plain : plain;
+  const current = uiLang();
+  const s = current === 'ko' ? KO[zh] || EN[zh] || plain : current === 'en' ? EN[zh] || plain : plain;
   if (!vars) return s;
   return s
     .replace(/\{(\w+)\|([^|}]*)\|([^}]*)\}/g, (m, k: string, one: string, many: string) => (k in vars ? (Number(vars[k]) === 1 ? one : many) : m))
