@@ -26,7 +26,7 @@ function installedId(): string | null {
     if (!n.startsWith('third-party/')) continue;
     try {
       const m = loaded.extensions?.getExtensionManifest?.(n);
-      if (m && (m.display_name === APP_NAME || String(m.homePage ?? '').includes('SillyTavern-RedBird-Tools'))) return n;
+      if (m && (m.display_name === APP_NAME || String(m.homePage ?? '').includes('RedBird-Tools'))) return n;
     } catch { /* ignore */ }
   }
   return null;

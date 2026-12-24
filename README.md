@@ -13,7 +13,7 @@
 2. 실리태번의 **확장 › 확장 설치**에 아래 주소를 넣습니다.
 
    ```
-   https://github.com/STLoft/SillyTavern-RedBird-Tools-KO
+   https://github.com/STLoft/RedBird-Tools-KO
    ```
 
 3. 실리태번을 새로고침합니다. 확장 목록에 **RedBird 도구상자 · 한국어**가 표시됩니다.

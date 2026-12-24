@@ -4,8 +4,8 @@ const { toast } = vi.hoisted(() => ({ toast: vi.fn() }));
 vi.mock('../st/st', () => ({
   APP_NAME: '红鸟工具箱', toast, confirmText: vi.fn(), ctx: vi.fn(), stModule: vi.fn(),
   loaded: { extensions: {
-    extensionNames: ['third-party/SillyTavern-RedBird-Tools-KO'],
-    getExtensionManifest: () => ({ version: '0.6.94-ko.1', homePage: 'https://github.com/RebBirdTD/SillyTavern-RedBird-Tools' }),
+    extensionNames: ['third-party/RedBird-Tools-KO'],
+    getExtensionManifest: () => ({ version: '0.6.94-ko.1', homePage: 'https://github.com/STLoft/RedBird-Tools-KO' }),
   } },
 }));
 afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); });
@@ -14,7 +14,7 @@ describe('Korean edition updates', () => {
   it('blocks self updates through the bulk-update primitive before any request', async () => {
     const fetch = vi.fn(); vi.stubGlobal('fetch', fetch);
     const { updateExtension } = await import('./update');
-    const result = await updateExtension('SillyTavern-RedBird-Tools-KO');
+    const result = await updateExtension('RedBird-Tools-KO');
     expect(result.ok).toBe(false);
     expect(fetch).not.toHaveBeenCalled();
   });
